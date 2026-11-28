@@ -676,3 +676,77 @@ def test_the_derived_summary_is_reproducible_from_the_saved_files(tmp_path):
     after = json.loads(DERIVED.read_text(encoding="utf-8"))
     before.pop("derived_utc"), after.pop("derived_utc")
     assert before == after
+
+
+# ======================================================================
+# Phase 3 -- the documented qualifications must stay documented
+# ======================================================================
+
+DATA_LICENSE = REPO / "DATA_LICENSE.md"
+AUDIT = REPO / "docs/H100_POST_EXPERIMENT_AUDIT.md"
+
+
+def _flat(path: Path) -> str:
+    """Markdown is hard-wrapped; match on prose, not on line breaks."""
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+def test_data_license_exists_and_does_not_assert_permission():
+    text = _flat(DATA_LICENSE)
+    assert "does not grant permission" in text
+    assert "Absence of a licence is not permission." in text
+    # the four independent checks that established the absence
+    assert "cardData" in text
+    assert '"license": ""' in text
+    assert "no dataset card" in text.lower()
+    assert "MobileLLM/ParaThinker" in text
+    # the model's status, which is different and must not be blurred with it
+    assert "MIT" in text
+    assert "No model weights are redistributed" in text
+
+
+def test_data_license_separates_the_four_categories_of_content():
+    text = _flat(DATA_LICENSE)
+    for heading in ("### 1. Code", "### 2. Dataset-derived text",
+                    "### 3. Model outputs", "### 4. Aggregate results"):
+        assert heading in text
+    assert "would need to stay private" in text
+    assert "final_400_prompts.jsonl" in text
+
+
+def test_the_audit_addendum_withdraws_the_overstated_claims():
+    text = _flat(AUDIT)
+    assert "## 16. Addendum" in text
+    assert "this section governs" in text
+    # 16.1 aggregates do not identify sequences
+    assert "16.1 Identical token counts do not prove identical token sequences" in text
+    # 16.2 the lost files
+    assert "not recoverable" in text
+    # 16.3 the hash covers ids only
+    assert "token integrity, not text consistency" in text
+    assert "assumed, not verified" in text
+    # 16.4 the four distinct quantities
+    assert "16.4 Behavioural rates are not all lower bounds" in text
+    for quantity in ("Observed-event incidence", "Eventual behavioural outcome",
+                     "Conditional rates", "Censored observations"):
+        assert quantity in text
+    assert "monotone" in text
+
+
+def test_the_claim_that_hashes_prove_text_consistency_is_not_restated():
+    """
+    The withdrawn claim must not survive anywhere as an unqualified assertion.
+    """
+    text = _flat(AUDIT)
+    idx = text.index("## 16. Addendum")
+    body, addendum = text[:idx], text[idx:]
+    # it appears in the original body (left as written) and is withdrawn below
+    assert "the same object" in body
+    assert "that claim is withdrawn" in addendum.lower()
+
+
+def test_readme_no_longer_claims_the_repository_is_private():
+    text = _flat(REPO / "README.md")
+    assert "Keep this repository private" not in text
+    assert "This repository is public" in text
+    assert "DATA_LICENSE.md" in text

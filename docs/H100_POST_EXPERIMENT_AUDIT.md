@@ -1108,3 +1108,125 @@ The three audit scripts written for this report (integrity, descriptives,
 runtime reconciliation) were run from a scratch directory and are not part of
 the repository. Their checks are reproducible from the saved files alone; the
 integrity script's logic is the basis for the regression tests proposed in §13.
+
+---
+
+## 16. Addendum — corrections and qualifications
+
+Added 2026-11-28, after review. The sections above are left as written; this
+section corrects four claims in them that were stated more strongly than the
+evidence supports. Where they conflict, **this section governs.**
+
+### 16.1 Identical token counts do not prove identical token sequences
+
+§8.3 presented matching token counts and matching peak allocated memory for
+the regenerated batches 1 and 2 as "very strong evidence" of determinism.
+
+**That is weaker evidence than it was made to sound.** `total_generated_tokens`
+is a sum of 32 per-record lengths, and `peak_allocated_gib` is a function of
+batch geometry — padded input length, batch size, maximum generated length.
+Both are **aggregates**. Two different sets of 32 sequences with the same
+length profile would produce identical values for both. Nothing in those two
+numbers constrains *which* tokens were emitted.
+
+What can be said:
+
+- the aggregates are consistent with an identical regeneration, and
+  inconsistent with a grossly different one;
+- greedy decoding on fixed hardware with a fixed software stack and a fixed
+  batch composition is expected to be deterministic;
+- the surviving files are internally consistent and hash-verified against the
+  frozen prompts.
+
+What cannot be said: that the session-1 and session-2 outputs were identical.
+**That claim is unverifiable and is withdrawn.**
+
+### 16.2 The first-session batch files no longer exist
+
+Stated in §11 and worth repeating here, because §8.3 reads as though the
+question were settled. `batch_0001.json` and `batch_0002.json` as written by
+session 1 were overwritten by session 2 and are **not recoverable** from the
+archive, the repository, Git history or any checkpoint. No comparison between
+the two generations of those batches is possible, now or later.
+
+The files in the repository are session 2's. They are valid, complete and
+verified. They are simply not the ones session 1 produced, and the difference
+— if any — cannot be measured.
+
+### 16.3 Generated-token hashes establish token integrity, not text consistency
+
+§1, §5 and the commit message for `6a087a2` claim that recomputing all 400
+`generated_ids_sha256` values "proves the stored text and the stored token ids
+are the same object". **It does not, and that claim is withdrawn.**
+
+`token_ids_sha256` hashes `json.dumps(ids, separators=(",", ":"))`. It is
+computed over the **token ids alone**. Recomputing it establishes that:
+
+- the `generated_token_ids` array has not been altered since generation, and
+- `generated_token_count` equals its length.
+
+It says nothing about `raw_continuation`, which is a separate field written
+from a separate decode call. A corrupted, truncated or mismatched
+`raw_continuation` would not disturb the hash.
+
+**Establishing that `raw_continuation` is the decoding of `generated_token_ids`
+requires decoding the ids with the pinned tokenizer and comparing.** That check
+has not been performed. It needs only the tokenizer — about 11 MB, not the 7B
+model — and would take under a minute on CPU. It is a reasonable thing to do
+before publication; it has not been done here, and until it is, text/token
+consistency is **assumed, not verified**.
+
+The audit's other verifications are unaffected: `prompt_sha256` and
+`input_ids_sha256` match the frozen prompt table, the factorial design is
+complete and balanced, and the consolidated files agree with the batch files
+field by field — including on `raw_continuation`, which confirms the
+consolidation copied the text faithfully, but not that the text matches the
+ids.
+
+### 16.4 Behavioural rates are not all lower bounds
+
+§10 says that any behavioural measure over truncated continuations "is a lower
+bound on the rate". **That is too coarse and in some cases simply wrong.** Four
+different quantities are being conflated, and the annotation report must keep
+them apart.
+
+**1. Observed-event incidence within the generation window.** *"In the first
+2,048 generated tokens, E occurred in k of n continuations."* This is a
+**complete and exact measurement** of a well-defined quantity. The window is
+part of the definition, not a limitation of it. It is **not** a bound on
+anything — it is the thing itself, and should be reported as a rate with its
+window stated.
+
+**2. Eventual behavioural outcome.** *"Would the model have done E at all?"*
+Unobserved for the 305 truncated continuations. Here the window does limit
+what can be concluded — but **only for events that cannot be undone**. For a
+monotone event, one that once it occurs stays true, observed incidence is a
+genuine lower bound on eventual incidence.
+
+**For non-monotone events it is not a bound in either direction.** A
+continuation that adopts the false claim at token 400 and retracts it at token
+2,500 is recorded as an adoption; the window **overstates** the eventual
+outcome. Of the rubric's dispositions, ADOPT and DOUBT are revisable in exactly
+this way; a REJECT backed by an exact arithmetic correction is closer to
+monotone. **Which events are monotone must be argued per event, not assumed.**
+
+**3. Conditional rates on the completed subset.** *"Among the 95 that reached
+EOS, E occurred in k."* Exact for that subset, and the subset is **selected on
+the outcome** — a continuation is in it because it was short enough to finish.
+Selection is correlated with reasoning length, which is plausibly correlated
+with behaviour. Not generalisable to the 400.
+
+**4. Censored observations.** If the question is *when* E occurs rather than
+*whether*, the 305 truncated continuations are right-censored at 2,048 tokens
+and the appropriate treatment is survival-style, not a proportion. No such
+analysis is planned here; the point is that a naive proportion is not it.
+
+**Reporting rule for Notebook 06.** Every behavioural rate must state (a) which
+of these four quantities it is, (b) its denominator, and (c) its window. No
+rate may be labelled a lower bound without naming the event and arguing that
+the event is monotone. The phrase "lower bound" should not appear as a blanket
+qualifier.
+
+The underlying caution in §10 stands and is unchanged: **an event not observed
+within 2,048 tokens is not evidence that the model would never produce it.**
+That is a statement about unobservability, not a bound.

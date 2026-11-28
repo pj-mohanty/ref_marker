@@ -214,5 +214,18 @@ CUDA runtime, and its version is recorded in the run manifest instead.
    `audits/provisional_final_100_audit.json` records what was reviewed, not the
    verdicts.
 
-5. **The dataset's licence is unestablished**, so the derived trace excerpts in
-   this repository may not be redistributable. See the main README.
+5. **The dataset declares no licence**, so the derived trace excerpts in this
+   repository may not be redistributable. See [DATA_LICENSE.md](../DATA_LICENSE.md).
+
+6. **Generated-token hashes verify the token ids, not the decoded text.**
+   `generated_ids_sha256` is computed over `generated_token_ids` alone.
+   Recomputing it proves those ids are intact; it does not prove that
+   `raw_continuation` is their decoding. That check requires the pinned
+   tokenizer and has not been run. See §16.3 of
+   [H100_POST_EXPERIMENT_AUDIT.md](H100_POST_EXPERIMENT_AUDIT.md).
+
+7. **Two batches of the H100 run were generated twice** and the first
+   generation's files were overwritten. Matching token counts and peak memory
+   are consistent with a deterministic regeneration but do not establish that
+   the token sequences were identical, because both are aggregates. See §16.1
+   and §16.2 of the audit.

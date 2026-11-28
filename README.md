@@ -352,23 +352,25 @@ own work.**
 
 **The derived data is not.** `results/Notebook3_Final_Dataset/` and
 `results/Notebook4_Final_Experiments/prompts/` contain reasoning-trace excerpts
-from `Leslie04/parathinker-math-6K`. **A licence for that dataset could not be
-established** — the dataset card does not state one that could be located during
-the audit.
+from `Leslie04/parathinker-math-6K`. **That dataset declares no licence.**
+Checked 2026-11-28 against the Hugging Face API (empty `cardData`, no `license`
+field), the repository listing at the pinned revision (no dataset card exists),
+`train/dataset_info.json` (`"license": ""`), and the upstream
+[ParaThinker](https://github.com/MobileLLM/ParaThinker) project (no LICENSE
+file). Absence of a licence is not permission.
 
-Consequently:
-
-- **Keep this repository private** until the licence has been checked.
+- **This repository is public, and the trace excerpts were published in commit
+  `8b156a1` before the licence question was investigated.** Nothing decided now
+  retracts that.
 - Do not assume redistribution of the reasoning traces is permitted.
 - The 62 MB bulk candidate pool (4,682 full traces) is `.gitignore`d. It is a
   regenerable intermediate, not a result.
-- Before making anything public, resolve the licence with the dataset author. If
-  it cannot be resolved, publish the code and the derived measurements and
-  replace the trace excerpts with checksums plus a script that regenerates them
-  from the pinned revision.
+- The model is MIT-licensed and its weights are **not** redistributed here; it
+  is identified by its pinned revision and fetched at run time.
 
-Model weights are not redistributed; the model is identified by its pinned
-revision.
+**[`DATA_LICENSE.md`](DATA_LICENSE.md) is the full record** — what was checked,
+what each category of file contains, what would need to stay private, and what
+has deliberately *not* been done.
 
 ---
 
