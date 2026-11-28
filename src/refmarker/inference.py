@@ -378,8 +378,11 @@ def generate_batch(model, tokenizer, records: Sequence[dict], config: Generation
     metrics = {
         "runtime_seconds": elapsed,
         "total_generated_tokens": sum(r["generated_token_count"] for r in results),
-        "peak_allocated_gib": torch.cuda.max_memory_allocated() / 1024**3,
-        "peak_reserved_gib": torch.cuda.max_memory_reserved() / 1024**3,
+        **memory_metrics(
+            torch.cuda.max_memory_allocated(),
+            torch.cuda.max_memory_reserved(),
+            cache_emptied_before_batch=False,
+        ),
         "padded_input_length": padded_input_length,
         "batch_size": len(records),
     }
@@ -481,19 +484,71 @@ def benchmark_batch_size(
     return out
 
 
+def memory_metrics(
+    peak_allocated_bytes: int,
+    peak_reserved_bytes: int,
+    *,
+    cache_emptied_before_batch: bool,
+) -> dict:
+    """
+    Build the memory block of a batch's metrics, labelled with what it means.
+
+    ``peak_allocated_gib`` is what the computation actually required.
+    ``peak_reserved_gib`` is what PyTorch's caching allocator had claimed from
+    the driver, and it is **not** a per-batch measurement unless the cache was
+    emptied first: ``torch.cuda.reset_peak_memory_stats()`` rebases the peak
+    counters to the currently reserved pool, not to zero, so a batch inherits
+    every block the previous batch left cached.
+
+    In the H100 run this was not understood at the time. Reserved memory rose
+    monotonically from 12.9 GiB to 69.8 GiB and then stayed there, with the
+    final batch -- half the batch size, 13.6 GiB allocated -- reporting
+    bit-for-bit the same 69.833984375 GiB as the batch before it. Allocated
+    memory never exceeded 20.81 GiB, about 26% of the card.
+
+    ``memory_decision_metric`` names the field that a safety check should
+    actually compare against a VRAM budget.
+    """
+    return {
+        "peak_allocated_gib": peak_allocated_bytes / 1024**3,
+        "peak_reserved_gib": peak_reserved_bytes / 1024**3,
+        "peak_reserved_is_cumulative": not cache_emptied_before_batch,
+        "memory_decision_metric": "peak_allocated_gib",
+    }
+
+
 def project_full_budget_memory(
-    result: BenchmarkResult, full_new_tokens: int, worst_padded_input: int
+    result: BenchmarkResult,
+    full_new_tokens: int,
+    worst_padded_input: int,
+    *,
+    baseline_gib: float | None = None,
 ) -> float:
     """
-    Extrapolate peak reserved memory from a short probe to the full budget.
+    Extrapolate peak memory from a short probe to the full generation budget.
 
-    The KV cache grows linearly in total sequence length, so scaling the probe's
-    peak by the ratio of worst-case total length to probe total length is a
-    crude but conservative-enough estimate. It is an estimate, not a
-    measurement, and the notebook labels it as such.
+    With ``baseline_gib`` -- memory already resident after the model is loaded
+    and before any generation -- only the part that actually grows is scaled::
+
+        baseline + (peak_allocated - baseline) * (full_total / probe_total)
+
+    The KV cache grows linearly in total sequence length; model weights and
+    fixed allocator overhead do not. Scaling the whole peak inflates the fixed
+    part, which is what the original formula did: it scaled the probe's total
+    *reserved* figure, most of which was weights, and still underestimated the
+    observed number because it modelled no cross-batch allocator accumulation
+    at all.
+
+    Without ``baseline_gib`` the legacy whole-peak-reserved scaling is used, so
+    existing callers keep their previous behaviour. Either way this is an
+    estimate from a short probe, not a measurement at the full budget.
     """
     probe_total = result.padded_input_length + result.max_new_tokens
     full_total = worst_padded_input + full_new_tokens
     if probe_total <= 0:
         return float("nan")
-    return result.peak_reserved_gib * (full_total / probe_total)
+    ratio = full_total / probe_total
+    if baseline_gib is None:
+        return result.peak_reserved_gib * ratio
+    growing = max(result.peak_allocated_gib - baseline_gib, 0.0)
+    return baseline_gib + growing * ratio

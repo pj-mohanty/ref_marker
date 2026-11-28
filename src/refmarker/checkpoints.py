@@ -25,8 +25,55 @@ from typing import Any, Iterable, Sequence
 from .integrity import token_ids_sha256
 
 
+class BatchAlreadyCompleted(RuntimeError):
+    """
+    A batch already validated as complete was submitted for commit again.
+
+    Raised by :meth:`CheckpointManager.commit`. In the H100 run this condition
+    occurred and was *not* caught: the generation cell was re-run from a stale
+    pending list and regenerated two finished batches, overwriting them and
+    paying for the GPU time twice. See ``docs/H100_POST_EXPERIMENT_AUDIT.md``
+    section 8.3.
+    """
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def load_batch_metrics(
+    path: Path | str, completed: Iterable[int] | None = None
+) -> list[dict]:
+    """
+    Read an append-only batch-metrics log, keeping the *last* line per batch.
+
+    The log is append-only by design, so a batch that was generated twice
+    appears twice. Last-occurrence wins because that is the run whose output
+    is the file now on disk: an earlier line describes a batch file that has
+    since been overwritten.
+
+    This is the single policy. Before the fix the consolidation kept the first
+    occurrence while the monitor kept the last, so the manifest's
+    ``total_inference_seconds`` did not equal the sum of the runtimes recorded
+    in the batch files it described.
+
+    ``completed`` optionally restricts the result to batches currently counted
+    complete. Rows are returned ordered by ``batch_id``.
+    """
+    path = Path(path)
+    if not path.exists():
+        return []
+    keep = None if completed is None else {int(b) for b in completed}
+    latest: dict[int, dict] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        batch_id = int(row["batch_id"])
+        if keep is not None and batch_id not in keep:
+            continue
+        latest[batch_id] = row
+    return [latest[b] for b in sorted(latest)]
 
 
 def atomic_write_json(path: Path | str, payload: Any) -> Path:
@@ -205,6 +252,7 @@ class CheckpointManager:
         id_field: str,
         planned_batches: int,
         planned_items: int,
+        batch_sizes: dict[int, int] | None = None,
     ) -> None:
         self.results_dir = Path(results_dir)
         self.progress_path = Path(progress_path)
@@ -214,6 +262,12 @@ class CheckpointManager:
         self.id_field = id_field
         self.planned_batches = planned_batches
         self.planned_items = planned_items
+        # How many conditions each batch actually holds. Learned from the plan
+        # on discover() and on commit(), so the progress file can report real
+        # record counts instead of batches x a nominal or averaged size.
+        self.batch_sizes: dict[int, int] = {
+            int(k): int(v) for k, v in (batch_sizes or {}).items()
+        }
         self.completed: set[int] = set()
         self.failed: list[dict] = []
         self.results_dir.mkdir(parents=True, exist_ok=True)
@@ -221,6 +275,38 @@ class CheckpointManager:
 
     def batch_path(self, batch_id: int) -> Path:
         return self.results_dir / f"batch_{int(batch_id):04d}.json"
+
+    def note_batch_sizes(self, batches: Sequence[dict]) -> None:
+        """Record how many conditions each planned batch holds."""
+        for batch in batches:
+            ids = batch.get("expected_ids")
+            if ids is not None:
+                self.batch_sizes[int(batch["batch_id"])] = len(ids)
+
+    def completed_item_count(self) -> tuple[int, bool]:
+        """
+        Return ``(conditions_completed, is_estimated)``.
+
+        Exact whenever the real size of every completed batch is known, which
+        it is as soon as ``discover`` or ``commit`` has seen the plan. The
+        estimated fallback exists only so a manager constructed without a plan
+        still reports something -- and it says so, rather than presenting a
+        guess as a count.
+
+        The old formula was ``len(completed) * (planned_items //
+        planned_batches)``. With 400 conditions in 13 batches that is
+        ``13 * (400 // 13) = 13 * 30 = 390``, which is how the H100 run's
+        progress file came to claim 390 of 400 conditions with 0 batches
+        remaining.
+        """
+        if not self.completed:
+            return 0, False
+        if all(b in self.batch_sizes for b in self.completed):
+            return sum(self.batch_sizes[b] for b in self.completed), False
+        per_batch = (
+            self.planned_items // self.planned_batches if self.planned_batches else 0
+        )
+        return len(self.completed) * per_batch, True
 
     @property
     def quarantine_dir(self) -> Path:
@@ -284,6 +370,7 @@ class CheckpointManager:
         self.completed = set()
         self.invalid: list[tuple[int, str]] = []
         self.quarantined: list[tuple[int, str]] = []
+        self.note_batch_sizes(batches)
         for batch in batches:
             path = self.batch_path(batch["batch_id"])
             if not path.exists():
@@ -311,9 +398,32 @@ class CheckpointManager:
         return [b for b in batches if b["batch_id"] not in self.completed]
 
     def commit(
-        self, batch: dict, records: Sequence[dict], extra: dict | None = None
+        self,
+        batch: dict,
+        records: Sequence[dict],
+        extra: dict | None = None,
+        *,
+        overwrite: bool = False,
     ) -> Path:
-        """Write a batch, read it back, validate it, then mark it complete."""
+        """
+        Write a batch, read it back, validate it, then mark it complete.
+
+        Refuses to overwrite a batch already counted complete unless
+        ``overwrite=True`` is passed deliberately. Regenerating a finished
+        batch destroys the original output and, on rented hardware, pays for
+        the same work twice -- both of which happened in the H100 run.
+        """
+        batch_id = int(batch["batch_id"])
+        if batch_id in self.completed and not overwrite:
+            raise BatchAlreadyCompleted(
+                f"batch {batch_id} is already complete and validated. "
+                "Committing it again would overwrite finished results and, on "
+                "rented hardware, pay for the same work twice. Re-run "
+                "discover() to refresh the pending list, or pass "
+                "overwrite=True if you genuinely intend to discard the saved "
+                "batch."
+            )
+        self.note_batch_sizes([batch])
         path = self.batch_path(batch["batch_id"])
         payload = build_batch_payload(
             experiment_type=self.experiment_type,
@@ -339,9 +449,7 @@ class CheckpointManager:
 
     def save_progress(self, status: str, elapsed_seconds: float = 0.0, **extra) -> None:
         n = len(self.completed)
-        per_batch = (
-            self.planned_items // self.planned_batches if self.planned_batches else 0
-        )
+        completed_items, estimated = self.completed_item_count()
         progress = {
             "status": status,
             "run_id": self.run_id,
@@ -350,9 +458,10 @@ class CheckpointManager:
             "planned_batches": self.planned_batches,
             "completed_batches": n,
             "completed_batch_ids": sorted(self.completed),
-            "completed_items": n * per_batch,
+            "completed_items": completed_items,
+            "completed_items_estimated": estimated,
             "remaining_batches": self.planned_batches - n,
-            "remaining_items": self.planned_items - n * per_batch,
+            "remaining_items": self.planned_items - completed_items,
             "failed_batches": self.failed,
             "session_elapsed_seconds": float(elapsed_seconds),
             "updated_utc": utc_now(),
