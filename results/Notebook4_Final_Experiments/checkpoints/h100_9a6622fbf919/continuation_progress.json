@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "run_id": "h100_9a6622fbf919",
+  "inference_config_sha256": "9a6622fbf919ee0d036cca81abb8ce482cb4ef5d8e422f5b4eb10ceba372e2e9",
+  "experiment_type": "continuation",
+  "planned_batches": 13,
+  "completed_batches": 13,
+  "completed_batch_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "completed_items": 390,
+  "remaining_batches": 0,
+  "remaining_items": 10,
+  "failed_batches": [],
+  "session_elapsed_seconds": 1949.6688340449473,
+  "updated_utc": "2026-11-28T13:14:09.837809+00:00"
+}
