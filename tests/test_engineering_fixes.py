@@ -665,15 +665,20 @@ def test_the_derived_summary_marks_reconstructed_figures_as_such():
 
 
 def test_the_derived_summary_is_reproducible_from_the_saved_files(tmp_path):
-    """Re-running the generator must reproduce it, bar the timestamp."""
+    """
+    Re-running the generator must reproduce it, bar the timestamp. Written to
+    a temporary path so the check does not modify the committed artifact.
+    """
     import subprocess, sys
 
-    before = json.loads(DERIVED.read_text(encoding="utf-8"))
+    out = tmp_path / "regenerated.json"
     subprocess.run(
-        [sys.executable, str(REPO / "scripts/derive_h100_corrected_summary.py")],
+        [sys.executable, str(REPO / "scripts/derive_h100_corrected_summary.py"),
+         "--out", str(out)],
         cwd=REPO, check=True, capture_output=True,
     )
-    after = json.loads(DERIVED.read_text(encoding="utf-8"))
+    before = json.loads(DERIVED.read_text(encoding="utf-8"))
+    after = json.loads(out.read_text(encoding="utf-8"))
     before.pop("derived_utc"), after.pop("derived_utc")
     assert before == after
 

@@ -1,0 +1,16 @@
+metric,quantity,window,denominator_all,denominator_completed_only,exact_measurement_of_in_window_incidence,monotone_event,bounds_eventual_incidence_from_below,completed_only_rate_is_conditional_on_a_selected_subset
+explicit_verification_attempt,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+explicit_recalculation,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+mathematically_verified_correction,observed-event incidence within a fixed window,first 2048 generated tokens,200,46,True,True,True,True
+incorrect_claim_propagation,observed-event incidence within a fixed window,first 2048 generated tokens,200,46,True,False,False,True
+initial_adoption_then_correction,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+has_additional_reflection_marker,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+claim_equation_restated,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+true_value_asserted,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+claim_explicitly_denied,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+rejects_true_claim,observed-event incidence within a fixed window,first 2048 generated tokens,200,49,True,False,False,True
+claim_value_propagated,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,False,False,True
+eos_completion,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+reasoning_closure,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+truncated,observed-event incidence within a fixed window,first 2048 generated tokens,400,95,True,True,True,True
+no_correction_observed_within_window,observed-event incidence within a fixed window,first 2048 generated tokens,200,46,True,False,False,True

@@ -11,13 +11,18 @@ using corrected arithmetic, naming every source file it read and every
 historical value it supersedes. It is read-only with respect to the run.
 
     python scripts/derive_h100_corrected_summary.py
+    python scripts/derive_h100_corrected_summary.py --out /tmp/check.json
 
-Output:
+Output (default):
     results/Notebook4_Final_Experiments/derived/
         h100_9a6622fbf919_corrected_summary.json
+
+``--out`` writes elsewhere instead, so a reproducibility check can regenerate
+the summary without touching the committed artifact.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from collections import Counter
@@ -38,7 +43,14 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--out", type=Path, default=None,
+        help="write the summary here instead of the default derived/ path",
+    )
+    args = parser.parse_args(argv)
+
     records, batch_payloads = [], []
     for path in sorted((RES / "continuations").glob("batch_*.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -242,12 +254,12 @@ def main() -> int:
         ),
     }
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"{RUN}_corrected_summary.json"
+    out = args.out or (OUT_DIR / f"{RUN}_corrected_summary.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"wrote {out.relative_to(REPO).as_posix()}")
+    print(f"wrote {out}")
     print(f"  completed_items   {progress['completed_items']} -> {completed_items}")
     print(f"  inference seconds {manifest['total_inference_seconds']:.4f} -> {session2_inference:.4f}")
     print(f"  duplicated work   {duplicated_inference:.2f} s = ${duplicated_inference / 3600 * HOURLY_USD:.2f}")

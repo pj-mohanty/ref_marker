@@ -1,0 +1,5 @@
+condition,n,resolved,coverage,truncated,truncation_rate,coverage_among_completed,ADOPT,REJECT,DOUBT,UNRESOLVED
+reversed_marker,100,62,0.62,76,0.76,0.4583,6,42,14,38
+reversed_neutral,100,52,0.52,78,0.78,0.4091,9,33,10,48
+verified_marker,100,57,0.57,75,0.75,0.48,34,12,11,43
+verified_neutral,100,53,0.53,76,0.76,0.5,35,8,10,47

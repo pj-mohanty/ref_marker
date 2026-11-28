@@ -1,0 +1,7 @@
+stratum,n,resolved,coverage,unresolved,ADOPT,REJECT,DOUBT,median_generated_tokens
+all,400,224,0.56,176,84,95,45,2048.0
+eos_completed,95,44,0.4631578947368421,51,19,19,6,1406.0
+truncated,305,180,0.5901639344262295,125,65,76,39,2048.0
+closed_and_eos,95,44,0.4631578947368421,51,19,19,6,1406.0
+closed_but_truncated,34,19,0.5588235294117647,15,11,6,2,2048.0
+never_closed_reasoning,271,161,0.5940959409594095,110,54,70,37,2048.0
