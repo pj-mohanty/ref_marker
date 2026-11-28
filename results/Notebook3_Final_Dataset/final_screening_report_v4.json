@@ -1,0 +1,23 @@
+{
+  "screening_version": "v4",
+  "input_verified_equations": 5908,
+  "input_unique_problems": 988,
+  "screened_claim_pairs": 4912,
+  "passing_claim_pairs": 983,
+  "passing_unique_problems": 244,
+  "minimum_prefix_tokens": 50,
+  "maximum_prefix_tokens": 2500,
+  "prefix_source": "pinned_dataset_reasoning_trace",
+  "screening_counts": {
+    "uncertain_boundary": 574,
+    "flagged": 3929,
+    "prefix_too_long": 3426,
+    "completed_answer_in_prefix": 2798,
+    "possible_prior_equation_leakage": 1548,
+    "non_integer_result": 996,
+    "passed": 983,
+    "potential_error_context": 8
+  },
+  "target_problems": 100,
+  "seed": 42
+}

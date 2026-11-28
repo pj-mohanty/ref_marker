@@ -1,0 +1,13 @@
+{
+  "status": "provisional_pending_quality_audit",
+  "seed": 42,
+  "eligible_claim_pairs": 983,
+  "unique_problem_pool": 243,
+  "provisional_sample_size": 100,
+  "reserve_sample_size": 143,
+  "sampling_method": "seeded_random_without_replacement",
+  "within_problem_claim_selection": "boundary_priority_then_earliest_prefix",
+  "prefix_source": "pinned_dataset_reasoning_trace",
+  "selection_before_experimental_outcomes": true,
+  "created_utc": "2026-11-26T22:17:30.649476+00:00"
+}

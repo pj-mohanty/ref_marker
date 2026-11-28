@@ -1,0 +1,61 @@
+{
+  "status": "model_loaded",
+  "experiment_version": "final_v1",
+  "prompt_version": "final_prompt_v1",
+  "protocol_version": "measurement_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "gpu_name": "Tesla T4",
+  "gpu_compute_capability": [
+    7,
+    5
+  ],
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "package_versions": {
+    "transformers": "4.57.6",
+    "huggingface_hub": "0.36.2",
+    "accelerate": "1.12.0",
+    "bitsandbytes": "0.48.2",
+    "safetensors": "0.6.2"
+  },
+  "compute_dtype": "torch.float16",
+  "quantization_config": {
+    "quant_method": "bitsandbytes",
+    "_load_in_8bit": false,
+    "_load_in_4bit": true,
+    "llm_int8_threshold": 6.0,
+    "llm_int8_skip_modules": null,
+    "llm_int8_enable_fp32_cpu_offload": false,
+    "llm_int8_has_fp16_weight": false,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": false,
+    "bnb_4bit_compute_dtype": "float16",
+    "bnb_4bit_quant_storage": "uint8",
+    "load_in_4bit": true,
+    "load_in_8bit": false
+  },
+  "loaded_in_4bit": true,
+  "quantized_linear_layers": 196,
+  "attention_implementation": "sdpa",
+  "device_map": {
+    "": "0"
+  },
+  "parameter_devices": {
+    "cuda:0": 339
+  },
+  "cpu_or_disk_offloading": false,
+  "evaluation_mode": true,
+  "trainable_parameters": 0,
+  "stored_parameter_elements": 4352972288,
+  "model_memory_footprint_bytes": 5443300608,
+  "model_load_seconds": 262.650720051,
+  "gpu_memory_before_bytes": 15476785152,
+  "gpu_memory_after_bytes": 8294039552,
+  "gpu_allocated_bytes": 5870073344,
+  "gpu_reserved_bytes": 7203717120,
+  "peak_allocated_bytes": 7073824768,
+  "experimental_protocol_sha256": "469405bf762fe06f20de10aef2c5191385bae68ad28c9bbf099e58cb2415fb17",
+  "full_model_inference_tested": false,
+  "created_utc": "2026-11-28T00:13:33.964037+00:00"
+}

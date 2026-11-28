@@ -1,0 +1,37 @@
+{
+  "dataset_id": "Leslie04/parathinker-math-6K",
+  "dataset_revision": "3a7b25410cee23bb2e76450ceecb054d310e2916",
+  "tokenizer_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "tokenizer_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "total_source_records": 5949,
+  "original_screened_candidates": 4692,
+  "excluded_exploratory_problem_ids": [
+    "129c843fbd3e5c6d",
+    "2986bc601f78f473",
+    "3ac58253868719e2",
+    "465a7b4e414164d7",
+    "56bf6cc928def529",
+    "61257e555c60c375",
+    "7ed4273332ded729",
+    "8bee9a5ac7203274",
+    "b4b5a95e21fdab0c",
+    "f4b62a7d2ed2c3b7"
+  ],
+  "excluded_exploratory_record_ids": [
+    431,
+    714,
+    1891,
+    2740,
+    3433,
+    3746,
+    3983,
+    4158,
+    5208,
+    5387
+  ],
+  "final_candidate_pool_size": 4682,
+  "target_final_problems": 100,
+  "seed": 42,
+  "ground_truth_warning": "Candidate boxed answers are not verified ground truth.",
+  "created_utc": "2026-11-26T21:40:06.028183+00:00"
+}

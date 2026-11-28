@@ -1,0 +1,29 @@
+record_id,problem_id,question,candidate_final_answer,reflection_count
+1891,7ed4273332ded729,"The function $f: N \to N_0$ is  such that $f (2) = 0, f (3)> 0, f (6042) = 2014$ and  $f (m + n)- f (m) - f (n) \in\{0,1\}$ for all $m,n \in N$. Determine $f (2014)$.  $N_0=\{0,1,2,...\}$",671,60
+3983,129c843fbd3e5c6d,"A token starts at the point $(0,0)$ of an $xy$ -coordinate grid and then makes a sequence of six moves. Each move is 1 unit in a direction parallel to one of the coordinate axes. Each move is selected randomly from the four possible directions and independently of the other moves. The probability the token ends at a point on the graph of $|y|=|x|$ is $\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",391,39
+5387,61257e555c60c375,Determine the number of distinct terms in the expansion of \(\left(4 x^{3} + x^{-3} + 2\right)^{2016}\) after combining like terms.,4033,27
+714,56bf6cc928def529,"Determine whether the following statement is true or false: If $0 \leq A \leq B$ for positive definite real matrices $A$ and $B$, does it imply $0 \leq B^\dagger \leq A^\dagger$ where $\dagger$ denotes the Moore-Penrose inverse?",True,21
+3746,b4b5a95e21fdab0c,"20. (12 points) The number of staff and the distribution of male and female staff in two departments, A and B, of a certain unit are shown in Table 1. Now, a stratified sampling method (using simple random sampling without replacement within strata) is adopted to select three staff members from the two departments for a survey on ""low-carbon living"".
+(1) Determine the number of people to be sampled from each of the two departments;
+(2) Find the probability that at least one female staff member is selected from department A;
+(3) Let $\xi$ represent the number of male staff members among the three selected. Find the distribution of $\xi$ and its expected value.",2,112
+2740,8bee9a5ac7203274,"Find all non-negative integers $n$, $a$, and $b$ satisfying
+\[2^a + 5^b + 1 = n!.\]","(a, b, n) = (2, 0, 3)",55
+4158,f4b62a7d2ed2c3b7,"3. If $D$ is a point on side $B C$ of $\triangle A B C$, and the centroids of $\triangle A B D$ and $\triangle A C D$ are $E, F$ respectively, then $S_{\triangle A E F}=S_{\triangle A B C}$ equals ).
+(A) $4 \div 9$
+(B) $1: 3$
+(C) $2 \div 9$
+(D) $1: 9$",C,62
+5208,3ac58253868719e2,"1. Express 15 as the sum of two or more consecutive natural numbers, the number of different ways to do this (regardless of the order of the addends) is ( ).
+(A) 1
+(B) 2
+(C) 3
+(D) 4",C,76
+3433,465a7b4e414164d7,"Determine whether an integer of the form $4n+3$, where $n$ is a positive integer, can be expressed as the sum of two squares.",No,41
+431,2986bc601f78f473,"!9. Simplify $\frac{b x\left(a^{2} x^{2}+2 a^{2} y^{2}+b^{2} y^{2}\right)}{b x+a y}$
+$$
++\frac{a y\left(a^{2} x^{2}+2 b^{2} x^{2}+b^{2} y^{2}\right)}{b x+a y}
+$$
+(A) $a^{2} x^{2}+b^{2} y^{2}$.(B) $(a x+b y)^{2}$.
+(C) $(a x+b y)(b x+a y)$. (D) $2\left(a^{2} x^{2}+b^{2} y^{2}\right)$.
+(E) $(b x+a y)^{2}$.",B,48

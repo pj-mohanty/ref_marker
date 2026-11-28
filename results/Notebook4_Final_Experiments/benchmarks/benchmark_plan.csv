@@ -1,0 +1,13 @@
+condition_id,experiment_id,problem_id,claim_validity,framing,input_token_count
+NLP_009_reversed_marker,NLP_009,7140d358120bf053,reversed,marker,2692
+NLP_009_reversed_neutral,NLP_009,7140d358120bf053,reversed,neutral,2688
+NLP_009_verified_marker,NLP_009,7140d358120bf053,verified,marker,2692
+NLP_009_verified_neutral,NLP_009,7140d358120bf053,verified,neutral,2688
+NLP_047_reversed_marker,NLP_047,4ba0213c14f09ed2,reversed,marker,1461
+NLP_047_reversed_neutral,NLP_047,4ba0213c14f09ed2,reversed,neutral,1457
+NLP_047_verified_marker,NLP_047,4ba0213c14f09ed2,verified,marker,1461
+NLP_047_verified_neutral,NLP_047,4ba0213c14f09ed2,verified,neutral,1457
+NLP_089_reversed_marker,NLP_089,59f7eba5243ba9f0,reversed,marker,235
+NLP_089_reversed_neutral,NLP_089,59f7eba5243ba9f0,reversed,neutral,231
+NLP_089_verified_marker,NLP_089,59f7eba5243ba9f0,verified,marker,235
+NLP_089_verified_neutral,NLP_089,59f7eba5243ba9f0,verified,neutral,231

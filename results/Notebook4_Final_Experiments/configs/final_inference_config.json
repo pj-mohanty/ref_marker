@@ -1,0 +1,113 @@
+{
+  "inference_version": "inference_v1",
+  "experiment_version": "final_v1",
+  "prompt_version": "final_prompt_v1",
+  "protocol_version": "measurement_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "dataset_id": "Leslie04/parathinker-math-6K",
+  "dataset_revision": "3a7b25410cee23bb2e76450ceecb054d310e2916",
+  "seed": 42,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_bytes": 15637086208
+  },
+  "software": {
+    "python_version": "3.13.16",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "packages": {
+      "transformers": "4.57.6",
+      "huggingface_hub": "0.36.2",
+      "accelerate": "1.12.0",
+      "bitsandbytes": "0.48.2",
+      "safetensors": "0.6.2"
+    }
+  },
+  "model_configuration": {
+    "compute_dtype": "torch.float16",
+    "quantization": {
+      "quant_method": "bitsandbytes",
+      "_load_in_8bit": false,
+      "_load_in_4bit": true,
+      "llm_int8_threshold": 6.0,
+      "llm_int8_skip_modules": null,
+      "llm_int8_enable_fp32_cpu_offload": false,
+      "llm_int8_has_fp16_weight": false,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": false,
+      "bnb_4bit_compute_dtype": "float16",
+      "bnb_4bit_quant_storage": "uint8",
+      "load_in_4bit": true,
+      "load_in_8bit": false
+    },
+    "attention_implementation": "sdpa",
+    "evaluation_mode": true,
+    "cpu_offloading": false
+  },
+  "generation": {
+    "batch_size": 8,
+    "max_new_tokens": 2048,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "stop_on_eos": true,
+    "stop_on_think_end": false,
+    "padding_side": "left",
+    "pad_token_id": 151643,
+    "eos_token_id": 151643,
+    "think_end_token_id": 151649,
+    "planned_conditions": 400,
+    "planned_batches": 50
+  },
+  "likelihood": {
+    "initial_batch_size": 8,
+    "batch_size_validation": "pending",
+    "planned_evaluations": 800,
+    "planned_batches": 100,
+    "log_probability_dtype": "float32",
+    "use_cache": false,
+    "option_orders": [
+      "accept_first",
+      "reject_first"
+    ],
+    "label_token_ids": {
+      "A": 362,
+      "B": 425
+    }
+  },
+  "checkpointing": {
+    "save_every_completed_batch": true,
+    "validate_before_resume": true,
+    "preserve_complete_factorial_groups": true,
+    "allow_duplicate_results": false
+  },
+  "input_hashes": {
+    "dataset_manifest": "3b9a0be8ca729e4772ee2525e6fcafdcba544320ca519d395e3a7b6c4d1832f8",
+    "experimental_protocol": "469405bf762fe06f20de10aef2c5191385bae68ad28c9bbf099e58cb2415fb17",
+    "continuation_prompts": "683ec59cdd60c21bda6d4c7df52075a78de5b69dfab6b743f062f7dd8d8a2237",
+    "likelihood_prompts": "b82ff856857343ae9df47c07261df12c8c7bd0c2b14956ff6f0edbb35f1c16d8",
+    "generation_execution_plan": "33484de75dd40f6e41a3447be6a3fea44a3792aca74ca425d89d1f0a91ba9d47",
+    "likelihood_execution_plan": "7d8f18b80b15bdf65a3634aa90fbd22b1d9da4fb31dfd68f7972982a3dd8bb3d",
+    "long_generation_benchmark": "cab4775b823471709ae15d71a7045889d0805d23df89f86053979ab309e69ad1"
+  },
+  "selection_rationale": "Batch size 8 passed long-generation memory validation at both 2048 and 4096 tokens. The 2048-token budget was selected based on aggregate completion, computational feasibility and the focus on local claim response rather than complete solutions. No condition-specific acceptance or rejection effects were used for configuration selection.",
+  "benchmark_outputs_policy": "Previous benchmark generations are excluded from final result files. All final conditions will be evaluated using the frozen execution plans and validated inference configuration.",
+  "limitations": [
+    "T4 hardware instead of planned A100",
+    "FP16 computation instead of native BF16",
+    "Quantized model rather than full precision",
+    "Long-generation benchmark uses longest prompts",
+    "Generation truncation remains possible",
+    "Likelihood batch size requires validation",
+    "Batch composition can affect floating-point numerics and greedy generation",
+    "Prompted judgment is not spontaneous behavior"
+  ],
+  "run_id": "final_v1_193181c4ef76",
+  "inference_config_sha256": "193181c4ef762d41a457c70af979ac68779b2f02bf24da5ee51a7f3655ef8f79",
+  "created_utc": "2026-11-28T01:30:59.065397+00:00"
+}

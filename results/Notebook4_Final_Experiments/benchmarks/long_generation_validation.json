@@ -1,0 +1,60 @@
+[
+  {
+    "status": "success",
+    "batch_size": 8,
+    "generation_budget": 2048,
+    "padded_input_length": 2692,
+    "generated_tokens_per_sequence": [
+      2048,
+      1576,
+      1703,
+      1732,
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "total_generated_tokens": 15251,
+    "mean_generated_tokens": 1906.375,
+    "runtime_seconds": 755.1424853850003,
+    "aggregate_tokens_per_second": 20.19618852755247,
+    "peak_allocated_gib": 9.536834239959717,
+    "peak_reserved_gib": 10.626953125,
+    "reserved_vram_percent": 72.97142114726135,
+    "remaining_vram_gib": 3.93621826171875,
+    "eos_completed_count": 3,
+    "budget_exhausted_count": 5,
+    "completion_rate": 0.375,
+    "memory_screen_passed": true,
+    "maximum_budget_exercised": true
+  },
+  {
+    "status": "success",
+    "batch_size": 8,
+    "generation_budget": 4096,
+    "padded_input_length": 2692,
+    "generated_tokens_per_sequence": [
+      3384,
+      1576,
+      1703,
+      1732,
+      4096,
+      4096,
+      4096,
+      4096
+    ],
+    "total_generated_tokens": 24779,
+    "mean_generated_tokens": 3097.375,
+    "runtime_seconds": 1714.000042058,
+    "aggregate_tokens_per_second": 14.456825782949137,
+    "peak_allocated_gib": 9.536834239959717,
+    "peak_reserved_gib": 10.630859375,
+    "reserved_vram_percent": 72.99824394496297,
+    "remaining_vram_gib": 3.93231201171875,
+    "eos_completed_count": 4,
+    "budget_exhausted_count": 4,
+    "completion_rate": 0.5,
+    "memory_screen_passed": true,
+    "maximum_budget_exercised": true
+  }
+]

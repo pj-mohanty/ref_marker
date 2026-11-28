@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "experiment_version": "final_v1",
+  "prompt_version": "final_prompt_v1",
+  "n_prompts": 400,
+  "n_problems": 100,
+  "verified_token_sequences": 400,
+  "pairwise_comparisons": 400,
+  "truth_length_matched_problems": 100,
+  "consistent_marker_length_problems": 100,
+  "marker_adds_four_tokens_problems": 100,
+  "maximum_boundary_token_difference": 0,
+  "length_review_problems": 0,
+  "maximum_prompt_tokens": 2692,
+  "context_limit": 16384,
+  "generation_budget_finalized": false,
+  "limitations": [
+    "Prompt validation is technical, not a full semantic audit",
+    "Marker insertion changes token positions",
+    "Neutral claim capitalization may affect naturalness",
+    "Equal token lengths do not establish equal difficulty"
+  ],
+  "validated_utc": "2026-11-28T00:05:48.900509+00:00"
+}

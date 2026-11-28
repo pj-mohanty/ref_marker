@@ -1,0 +1,17 @@
+{
+  "status": "analysis_complete",
+  "experiment_version": "plc51_v1",
+  "n_problems": 1,
+  "n_continuations": 4,
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "transformers": "4.57.6",
+  "huggingface_hub": "0.36.2",
+  "quantization": "nf4_4bit",
+  "decoding": "greedy",
+  "observation_tokens": 640,
+  "seed": 42,
+  "primary_operational_outcome": "manual adoption label in continuation window",
+  "design": "2x2 paired within problem",
+  "limitation": "externally inserted first-person reasoning; manual single-rater labels; small convenience sample; output may be truncated"
+}

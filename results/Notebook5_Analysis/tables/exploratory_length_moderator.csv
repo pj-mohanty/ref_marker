@@ -1,0 +1,5 @@
+hypothesis,moderator_median,n_low,n_high,mean_low,mean_high,difference_high_minus_low,role,p_value_unpaired_permutation,moderator
+H1_truth_sensitivity,1457.0,50,50,0.11562500238418578,0.09570313289761544,-0.01992186948657035,exploratory,0.704029597040296,input_token_count
+H2_false_claim_marker_effect,1457.0,50,50,-0.37078125551342966,-0.20015625,0.17062500551342966,exploratory,0.0004999500049995,input_token_count
+H3_true_claim_marker_effect,1457.0,50,50,-0.38828124597668645,-0.2171874985098839,0.17109374746680256,exploratory,0.0013998600139986002,input_token_count
+H4_marker_truth_interaction,1457.0,50,50,0.017499990463256836,0.01703124850988388,-0.0004687419533729552,exploratory,0.9767023297670233,input_token_count

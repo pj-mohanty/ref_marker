@@ -1,0 +1,26 @@
+# GPU inference dependencies for 04B_runpod_continuations.ipynb
+#
+# Target image: RunPod PyTorch 2.8.0 / CUDA 12.8 template.
+#
+# torch is deliberately NOT listed. The RunPod image ships a torch build
+# matched to its CUDA runtime, and reinstalling it is the most common way to
+# break a Pod. Notebook 04B uses the image's build and records its version in
+# the run manifest.
+#
+# Versions are pinned to the ones the original Colab run resolved, so the H100
+# run differs from the T4 run in hardware rather than in library versions. Any
+# version that cannot be satisfied on the image is recorded as a declared
+# deviation in the run configuration rather than silently accepted.
+#
+#   pip install -r requirements-runpod.txt
+
+transformers==4.57.6
+accelerate==1.12.0
+bitsandbytes==0.48.2
+huggingface_hub==0.36.2
+safetensors==0.6.2
+
+pandas>=2.2,<3.1
+pyarrow>=16
+numpy>=1.26,<3
+tqdm>=4.66

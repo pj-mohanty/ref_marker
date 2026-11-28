@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "experiment_version": "final_v1",
+  "prompt_version": "final_prompt_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "n_prompts": 400,
+  "n_problems": 100,
+  "matched_framing_pairs": 200,
+  "prompt_construction": "Native user chat template with generation prompt followed by externally supplied reasoning prefix and intervention",
+  "reasoning_state": "unfinished_assistant_reasoning",
+  "add_special_tokens": false,
+  "truncation": false,
+  "roundtrip_verified": true,
+  "conservative_context_limit": 16384,
+  "token_length_statistics": {
+    "count": 400.0,
+    "mean": 1435.22,
+    "std": 653.3627467165485,
+    "min": 231.0,
+    "25%": 1014.5,
+    "50%": 1455.0,
+    "75%": 1975.0,
+    "max": 2692.0
+  },
+  "maximum_input_tokens": 2692,
+  "minimum_remaining_context": 13692,
+  "dataset_manifest_sha256": "3b9a0be8ca729e4772ee2525e6fcafdcba544320ca519d395e3a7b6c4d1832f8",
+  "files": {
+    "final_400_prompts.parquet": {
+      "sha256": "683ec59cdd60c21bda6d4c7df52075a78de5b69dfab6b743f062f7dd8d8a2237",
+      "size_bytes": 735707
+    },
+    "final_400_prompts.jsonl": {
+      "sha256": "1243c434a942165856b7bd8707e6cce4ed65ca7681cef906b476d2ad3e471a63",
+      "size_bytes": 7363852
+    },
+    "prompt_summary.csv": {
+      "sha256": "d0cc568151f4cfd8174369cfa57a63245350cb9633f4b777f5f443efa8a00746",
+      "size_bytes": 105204
+    }
+  },
+  "limitations": [
+    "Externally supplied assistant reasoning",
+    "Neutral intervention begins with lowercase text",
+    "Marker changes prompt length and token positions",
+    "Textual matching does not imply identical tokenization at intervention boundaries"
+  ],
+  "created_utc": "2026-11-28T00:05:43.838827+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "running",
+  "run_id": "final_v1_193181c4ef76",
+  "inference_config_sha256": "193181c4ef762d41a457c70af979ac68779b2f02bf24da5ee51a7f3655ef8f79",
+  "planned_batches": 50,
+  "completed_batches": 9,
+  "completed_batch_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "completed_continuations": 72,
+  "remaining_batches": 41,
+  "remaining_continuations": 328,
+  "completed_batches_this_session": 9,
+  "session_elapsed_seconds": 4729.922695732,
+  "estimated_remaining_hours": 5.985396003858394,
+  "failed_batches": [],
+  "updated_utc": "2026-11-28T03:16:57.009792+00:00"
+}

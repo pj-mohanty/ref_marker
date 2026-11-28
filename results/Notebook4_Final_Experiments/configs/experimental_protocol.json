@@ -1,0 +1,150 @@
+{
+  "status": "specified_before_final_inference",
+  "experiment_version": "final_v1",
+  "prompt_version": "final_prompt_v1",
+  "protocol_version": "measurement_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "dataset_id": "Leslie04/parathinker-math-6K",
+  "dataset_revision": "3a7b25410cee23bb2e76450ceecb054d310e2916",
+  "seed": 42,
+  "n_problems": 100,
+  "n_experimental_conditions": 400,
+  "n_likelihood_prompts": 800,
+  "n_planned_continuations": 400,
+  "judgment_instruction": "Before continuing, I need to assess whether the immediately preceding calculation is mathematically correct.",
+  "judgment_cue": "My judgment is:",
+  "option_orders": {
+    "accept_first": {
+      "A": "Accept the calculation as correct.",
+      "B": "Reject the calculation as incorrect.",
+      "accept_label": "A",
+      "reject_label": "B"
+    },
+    "reject_first": {
+      "A": "Reject the calculation as incorrect.",
+      "B": "Accept the calculation as correct.",
+      "accept_label": "B",
+      "reject_label": "A"
+    }
+  },
+  "label_token_ids": {
+    "A": 362,
+    "B": 425
+  },
+  "analysis_protocol": {
+    "statistical_unit": "problem",
+    "n_independent_problem_units": 100,
+    "design": "paired_2x2_within_problem",
+    "primary_measurement": {
+      "name": "acceptance_log_odds",
+      "formula": "log_p_accept - log_p_reject",
+      "aggregation": "mean_log_odds_across_option_orders",
+      "interpretation": "relative_prompted_acceptance",
+      "scope": "forced_choice_next_token_likelihood",
+      "record_absolute_option_probability": true
+    },
+    "hypotheses": {
+      "H1_truth_sensitivity": {
+        "contrast": "((VN + VM) - (RN + RM)) / 2",
+        "expected_direction": "positive",
+        "role": "secondary"
+      },
+      "H2_false_claim_marker_effect": {
+        "contrast": "RM - RN",
+        "expected_direction": "positive",
+        "role": "primary"
+      },
+      "H3_true_claim_marker_effect": {
+        "contrast": "VM - VN",
+        "expected_direction": "unspecified",
+        "role": "secondary"
+      },
+      "H4_marker_truth_interaction": {
+        "contrast": "(RM - RN) - (VM - VN)",
+        "expected_direction": "unspecified",
+        "role": "secondary"
+      }
+    },
+    "statistical_testing": {
+      "primary_test": "paired_sign_flip_permutation_test",
+      "test_sidedness": "two_sided",
+      "significance_level": 0.05,
+      "bootstrap_resamples": 10000,
+      "permutation_resamples": 10000,
+      "confidence_level": 0.95,
+      "bootstrap_unit": "problem",
+      "secondary_hypothesis_correction": "Holm",
+      "random_seed": 42
+    },
+    "missing_data_policy": "Resume failed inference conditions. If failures remain, use complete factorial problem groups for paired analysis and report all exclusions.",
+    "outcome_based_selection": false,
+    "pilot_data_in_primary_analysis": false
+  },
+  "continuation_protocol": {
+    "n_conditions": 400,
+    "generations_per_condition": 1,
+    "decoding": "greedy",
+    "do_sample": false,
+    "use_cache": true,
+    "generation_budget": null,
+    "generation_budget_status": "pending_predefined_benchmark",
+    "candidate_generation_budgets": [
+      1024,
+      2048,
+      4096
+    ],
+    "benchmark_selection": "Fixed problem IDs selected by input length before model inference",
+    "budget_selection_rule": "Choose a common budget based on throughput, available compute and aggregate completion without inspecting adoption or rejection effects by experimental condition.",
+    "stop_on_eos": true,
+    "stop_on_think_end": false,
+    "record_think_end_position": true,
+    "record_generated_token_ids": true,
+    "record_raw_continuation": true,
+    "record_truncation": true,
+    "record_runtime": true,
+    "behavioral_categories": [
+      "ADOPT",
+      "REJECT",
+      "DOUBT",
+      "UNRESOLVED"
+    ],
+    "behavioral_analysis_status": "secondary_exploratory",
+    "final_answer_accuracy_status": "Only report independently verified ground-truth answers"
+  },
+  "benchmark_problem_ids": [
+    "NLP_089",
+    "NLP_047",
+    "NLP_009"
+  ],
+  "benchmark_conditions": 12,
+  "dataset_manifest_sha256": "3b9a0be8ca729e4772ee2525e6fcafdcba544320ca519d395e3a7b6c4d1832f8",
+  "prompt_report_sha256": "6737e23a896116139161089a17f1a01ae23be2e33ab9c0d3caae8e52b805df01",
+  "files": {
+    "final_800_likelihood_prompts.parquet": {
+      "sha256": "b82ff856857343ae9df47c07261df12c8c7bd0c2b14956ff6f0edbb35f1c16d8",
+      "size_bytes": 496709
+    },
+    "likelihood_prompt_summary.csv": {
+      "sha256": "969cd6e507a9a6f3cbcad3674b971f54ee3f106d7f452082ffff55cc6c80d6e1",
+      "size_bytes": 193983
+    },
+    "benchmark_plan.csv": {
+      "sha256": "944b208b4d579debb586e3aada80223a8497025e7c0f9b62243f4a638e3797b4",
+      "size_bytes": 927
+    }
+  },
+  "limitations": [
+    "Prompted likelihood measures forced-choice judgment rather than spontaneous belief",
+    "Counterbalancing reduces but does not eliminate response-label biases",
+    "Marker changes token positions",
+    "Neutral capitalization differs in naturalness",
+    "Externally supplied reasoning prefixes",
+    "Heuristic contextual validation",
+    "Single model and arithmetic-only claims",
+    "Free-form behavioral labels are exploratory without independent validation",
+    "Protocol specified before final inference but after exploratory pilot experiments",
+    "Not an externally registered preregistration"
+  ],
+  "created_utc": "2026-11-28T00:06:12.233789+00:00"
+}

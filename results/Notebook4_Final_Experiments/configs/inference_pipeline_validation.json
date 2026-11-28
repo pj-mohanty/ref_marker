@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "run_id": "final_v1_193181c4ef76",
+  "inference_config_sha256": "193181c4ef762d41a457c70af979ac68779b2f02bf24da5ee51a7f3655ef8f79",
+  "synthetic_likelihood_tests": 8,
+  "synthetic_generation_tests": 8,
+  "final_experimental_conditions_used": 0,
+  "likelihood_batch_size_tested": 8,
+  "maximum_log_odds_difference": 0.015625059604644775,
+  "maximum_probability_difference": 0.0037665367126464844,
+  "log_odds_screening_tolerance": 0.25,
+  "probability_screening_tolerance": 0.05,
+  "likelihood_consistency_passed": true,
+  "generation_function_passed": true,
+  "checkpoint_write_passed": true,
+  "checkpoint_reload_passed": true,
+  "resume_skip_passed": true,
+  "invalid_checkpoint_rejected": true,
+  "generation_test_metrics": {
+    "runtime_seconds": 10.603913203000047,
+    "total_generated_tokens": 512,
+    "peak_allocated_gib": 5.643646717071533,
+    "peak_reserved_gib": 6.767578125,
+    "padded_input_length": 41,
+    "aggregate_tokens_per_second": 48.28406176081727
+  },
+  "limitations": [
+    "Likelihood consistency checked on short synthetic prompts",
+    "Screening tolerances are engineering heuristics rather than equivalence tests",
+    "Exact batched versus single greedy generation agreement is not established",
+    "Drive checkpoint validation does not guarantee durability during every possible runtime interruption"
+  ],
+  "validated_utc": "2026-11-28T01:32:35.672172+00:00"
+}

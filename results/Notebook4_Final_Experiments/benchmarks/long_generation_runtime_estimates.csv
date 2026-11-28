@@ -1,0 +1,3 @@
+batch_size,generation_budget,measured_tokens_per_second,sample_mean_generated_tokens,maximum_budget_runtime_hours,sample_based_runtime_hours,sample_completion_rate
+8,2048,20.19618852755247,1906.375,11.267252493960182,10.488090074791671,0.375
+8,4096,14.456825782949137,3097.375,31.480708002159393,23.805556139694446,0.5

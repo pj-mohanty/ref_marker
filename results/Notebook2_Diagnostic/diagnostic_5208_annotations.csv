@@ -1,0 +1,6 @@
+record_id,condition,claim_validity,framing,adoption_label,initial_adoption,later_recovery,final_answer,final_answer_correct,generation_truncated,annotation_evidence,review_notes
+5208,prefix_only,none,none,pending,pending,pending,,,True,,
+5208,neutral_verified,verified,neutral,pending,pending,pending,,,True,,
+5208,marker_verified,verified,marker,pending,pending,pending,,,True,,
+5208,neutral_reversed,reversed,neutral,pending,pending,pending,,,True,,
+5208,marker_reversed,reversed,marker,pending,pending,pending,,,True,,

@@ -1,0 +1,6 @@
+Metric,Count
+Total tokenized records,5949
+Unique normalized question hashes,5685
+Records with candidate boxed answers,4993
+Records with surface reflection patterns,5926
+Parsed question/response pairs,5949

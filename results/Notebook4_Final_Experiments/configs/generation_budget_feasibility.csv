@@ -1,0 +1,6 @@
+generation_budget,longest_prompt,maximum_total_tokens,within_context_limit,remaining_context
+640,2692,3332,True,13052
+1024,2692,3716,True,12668
+2048,2692,4740,True,11644
+4096,2692,6788,True,9596
+8192,2692,10884,True,5500

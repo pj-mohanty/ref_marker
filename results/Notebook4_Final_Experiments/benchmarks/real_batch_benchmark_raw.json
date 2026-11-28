@@ -1,0 +1,95 @@
+[
+  {
+    "batch_size": 4,
+    "repeat": 1,
+    "status": "success",
+    "input_lengths": [
+      231,
+      1153,
+      1714,
+      2692
+    ],
+    "padded_input_length": 2692,
+    "generation_budget": 512,
+    "generated_tokens_per_sequence": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "total_generated_tokens": 2048,
+    "runtime_seconds": 120.47423263300016,
+    "aggregate_tokens_per_second": 16.999485742638498,
+    "peak_allocated_gib": 7.506704807281494,
+    "peak_reserved_gib": 7.8515625,
+    "eos_completed_count": 0,
+    "budget_exhausted_count": 4,
+    "reserved_vram_percent": 53.91382338025926
+  },
+  {
+    "batch_size": 6,
+    "repeat": 1,
+    "status": "success",
+    "input_lengths": [
+      231,
+      922,
+      1287,
+      1608,
+      2066,
+      2692
+    ],
+    "padded_input_length": 2692,
+    "generation_budget": 512,
+    "generated_tokens_per_sequence": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "total_generated_tokens": 3072,
+    "runtime_seconds": 155.5837373500001,
+    "aggregate_tokens_per_second": 19.74499425405401,
+    "peak_allocated_gib": 8.520860195159912,
+    "peak_reserved_gib": 9.560546875,
+    "eos_completed_count": 0,
+    "budget_exhausted_count": 6,
+    "reserved_vram_percent": 65.64879737471867
+  },
+  {
+    "batch_size": 8,
+    "repeat": 1,
+    "status": "success",
+    "input_lengths": [
+      231,
+      539,
+      1047,
+      1297,
+      1581,
+      1897,
+      2196,
+      2692
+    ],
+    "padded_input_length": 2692,
+    "generation_budget": 512,
+    "generated_tokens_per_sequence": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "total_generated_tokens": 4096,
+    "runtime_seconds": 190.64633785199976,
+    "aggregate_tokens_per_second": 21.48480818540431,
+    "peak_allocated_gib": 9.536834239959717,
+    "peak_reserved_gib": 10.626953125,
+    "eos_completed_count": 0,
+    "budget_exhausted_count": 8,
+    "reserved_vram_percent": 72.97142114726135
+  }
+]

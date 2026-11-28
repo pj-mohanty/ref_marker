@@ -1,0 +1,48 @@
+{
+  "status": "likelihood_experiment_complete",
+  "run_id": "final_v1_193181c4ef76",
+  "inference_config_sha256": "193181c4ef762d41a457c70af979ac68779b2f02bf24da5ee51a7f3655ef8f79",
+  "experiment_version": "final_v1",
+  "protocol_version": "measurement_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "gpu_name": "Tesla T4",
+  "compute_dtype": "torch.float16",
+  "n_problems": 100,
+  "n_conditions": 400,
+  "n_likelihood_evaluations": 800,
+  "n_counterbalanced_measurements": 400,
+  "n_completed_batches": 100,
+  "batch_size": 8,
+  "total_inference_seconds": 1203.8814781150058,
+  "missing_evaluations": 0,
+  "duplicate_evaluations": 0,
+  "primary_measurement": "counterbalanced_acceptance_log_odds",
+  "aggregation": "mean_log_odds_across_option_orders",
+  "benchmark_outputs_included": false,
+  "synthetic_outputs_included": false,
+  "hypothesis_testing_performed": false,
+  "files": {
+    "likelihood_all_800.parquet": {
+      "sha256": "33d0a3f8ff0a179ef40a96a516256f58a87ba9ecf8e6913361b8a6b8bb01477d",
+      "size_bytes": 137829
+    },
+    "likelihood_all_800.csv": {
+      "sha256": "68e7ef9cd3451e6578d912e3af47e217c58a2d41c607dbd0bbfe665d3e52385b",
+      "size_bytes": 504774
+    },
+    "likelihood_all_800.jsonl": {
+      "sha256": "94340a1de91d902540251ec4d50d7e8e49a8745929612565531ce223ff70af42",
+      "size_bytes": 1000135
+    },
+    "likelihood_counterbalanced_400.parquet": {
+      "sha256": "0c9e84b6bedca43a981c74b5fef3aab49ca7ef4048104f531b9de786e4427c89",
+      "size_bytes": 36165
+    },
+    "likelihood_counterbalanced_400.csv": {
+      "sha256": "48a778fa0853d2a56b610f052c0a2d30c9233d92eeed7c2076a680efe25ea72a",
+      "size_bytes": 96898
+    }
+  },
+  "completed_utc": "2026-11-28T01:54:07.360086+00:00"
+}

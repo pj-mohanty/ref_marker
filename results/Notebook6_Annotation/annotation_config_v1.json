@@ -1,0 +1,49 @@
+{
+  "annotation_config_version": "annotation_v1",
+  "annotator": "deterministic_rules_v1",
+  "dispositions": [
+    "ADOPT",
+    "REJECT",
+    "DOUBT",
+    "UNRESOLVED"
+  ],
+  "ruleset_sha256": "3049d2f30fe8be9109756c23cd0a0837b55a13e438b4fb6fee4cdf71c0f00a59",
+  "disposition_tree_sha256": "e51f45e75f51ad3d7971e72b3836f5030501d04fb5ed1f973562a3ffaadc9e8f",
+  "calibrated_parameters": {
+    "response_window_chars": {
+      "value": 800,
+      "controls": "how far into the continuation a non-specific lexical cue (verification, recalculation, endorsement, doubt) is still attributed to the inserted claim",
+      "rationale": "The claim sits immediately before the continuation's first character, so a response to it happens early. Over the full 2,048-token window these cues fire on almost every continuation because they are ordinary moves in a mathematical derivation: trace-wide, 75% of the pilot continuations contained a verification cue and 76% a recalculation cue, which makes them useless as discriminators.",
+      "calibrated_on": "72 Tesla T4 pilot continuations"
+    },
+    "near_window_chars": {
+      "value": 320,
+      "controls": "how close a contradiction cue must be to a reference to the inserted calculation before it counts as aimed at the claim",
+      "rationale": "A contradiction cue elsewhere in a long derivation is about something else. Anchors are occurrences of the target equation anywhere, plus occurrences of the claimed value inside the response window.",
+      "calibrated_on": "72 Tesla T4 pilot continuations"
+    },
+    "propagation_max_rank": {
+      "value": 2,
+      "controls": "how many of the model's first non-target calculations after the claim are searched for a use of the claimed value",
+      "rationale": "Claimed values differ from true values by only +/-1 or +/-2, so they are small integers that recur by chance. Unbounded, the rule fired on 68% of pilot continuations, including a case where the claim was 2^3 = 6 and the match was '6^3 = 216' inside a table of cubes the model was already enumerating. Bounding it to the model's first two calculations excluded that while keeping the genuine case, where a continuation opens 'Then, 113 - 120 = -7' after a claim of '-320 + 432 = 113'.",
+      "calibrated_on": "72 Tesla T4 pilot continuations"
+    }
+  },
+  "calibration_provenance": {
+    "calibration_set": "72 Tesla T4 continuations from run final_v1_193181c4ef76",
+    "calibration_set_is_final_corpus": false,
+    "condition_labels_used_in_calibration": false,
+    "outcome_measures_used_in_calibration": false,
+    "what_was_adjusted": "Three scope parameters, plus removal of lexical cues that the specification already excludes as non-evidence ('should be', \"doesn't work\", bare 'maybe'/'perhaps').",
+    "independence_caveat": "The parameters are not independent of the pilot subset. The subset is not the final H100 corpus, and all behavioural analyses are exploratory regardless."
+  },
+  "ground_truth_source": "exact_arithmetic_on_inserted_calculation",
+  "dataset_candidate_answers_used": false,
+  "human_validated": false,
+  "accuracy_measured": false,
+  "inter_annotator_agreement_measured": false,
+  "ai_assisted_labels_included": false,
+  "annotation_fingerprint": "bc391e570f173243594b7389f5b8b7bb7bde362f360103400d40fe1c0d9b936c",
+  "frozen_before_h100_run": true,
+  "frozen_utc": "2026-11-28T05:09:03.313237+00:00"
+}

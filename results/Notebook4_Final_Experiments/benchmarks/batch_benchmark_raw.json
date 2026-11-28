@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "experiment_version": "final_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "gpu_name": "Tesla T4",
+  "compute_dtype": "torch.float16",
+  "benchmark_input_type": "synthetic_nonexperimental",
+  "experimental_conditions_used": 0,
+  "benchmark_input_lengths": [
+    250,
+    1000,
+    1500,
+    2700
+  ],
+  "tested_batch_input_length": 2700,
+  "benchmark_new_tokens": 128,
+  "planned_batch_sizes": [
+    1,
+    2,
+    4
+  ],
+  "repeats_per_batch": 2,
+  "results": [
+    {
+      "status": "passed",
+      "batch_size": 1,
+      "input_lengths": [
+        2700
+      ],
+      "padded_input_length": 2700,
+      "generated_tokens_per_sequence": 128,
+      "total_generated_tokens": 128,
+      "runtime_seconds": 15.660755176000066,
+      "aggregate_tokens_per_second": 8.17329678942677,
+      "tokens_per_second_per_sequence": 8.17329678942677,
+      "peak_allocated_gib": 6.030243873596191,
+      "peak_reserved_gib": 6.712890625,
+      "repeat": 1
+    },
+    {
+      "status": "passed",
+      "batch_size": 1,
+      "input_lengths": [
+        2700
+      ],
+      "padded_input_length": 2700,
+      "generated_tokens_per_sequence": 128,
+      "total_generated_tokens": 128,
+      "runtime_seconds": 17.385273129000097,
+      "aggregate_tokens_per_second": 7.362553297278099,
+      "tokens_per_second_per_sequence": 7.362553297278099,
+      "peak_allocated_gib": 6.030243873596191,
+      "peak_reserved_gib": 6.712890625,
+      "repeat": 2
+    },
+    {
+      "status": "passed",
+      "batch_size": 2,
+      "input_lengths": [
+        2700,
+        2700
+      ],
+      "padded_input_length": 2700,
+      "generated_tokens_per_sequence": 128,
+      "total_generated_tokens": 256,
+      "runtime_seconds": 24.370308688000023,
+      "aggregate_tokens_per_second": 10.504585858038588,
+      "tokens_per_second_per_sequence": 5.252292929019294,
+      "peak_allocated_gib": 6.475634574890137,
+      "peak_reserved_gib": 7.09375,
+      "repeat": 1
+    },
+    {
+      "status": "passed",
+      "batch_size": 2,
+      "input_lengths": [
+        2700,
+        2700
+      ],
+      "padded_input_length": 2700,
+      "generated_tokens_per_sequence": 128,
+      "total_generated_tokens": 256,
+      "runtime_seconds": 27.03103016,
+      "aggregate_tokens_per_second": 9.470597253774807,
+      "tokens_per_second_per_sequence": 4.7352986268874036,
+      "peak_allocated_gib": 6.475634574890137,
+      "peak_reserved_gib": 7.09375,
+      "repeat": 2
+    },
+    {
+      "status": "passed",
+      "batch_size": 4,
+      "input_lengths": [
+        2700,
+        2700,
+        2700,
+        2700
+      ],
+      "padded_input_length": 2700,
+      "generated_tokens_per_sequence": 128,
+      "total_generated_tokens": 512,
+      "runtime_seconds": 30.342525698999907,
+      "aggregate_tokens_per_second": 16.874007295209296,
+      "tokens_per_second_per_sequence": 4.218501823802324,
+      "peak_allocated_gib": 7.482550621032715,
+      "peak_reserved_gib": 8.240234375,
+      "repeat": 1
+    },
+    {
+      "status": "passed",
+      "batch_size": 4,
+      "input_lengths": [
+        2700,
+        2700,
+        2700,
+        2700
+      ],
+      "padded_input_length": 2700,
+      "generated_tokens_per_sequence": 128,
+      "total_generated_tokens": 512,
+      "runtime_seconds": 31.18626188799999,
+      "aggregate_tokens_per_second": 16.417485424792446,
+      "tokens_per_second_per_sequence": 4.104371356198111,
+      "peak_allocated_gib": 7.482550621032715,
+      "peak_reserved_gib": 8.240234375,
+      "repeat": 2
+    }
+  ],
+  "limitations": [
+    "Synthetic inputs rather than final problems",
+    "Short generation window of 128 tokens",
+    "Repeated identical inputs within batches",
+    "EOS suppressed until benchmark budget",
+    "Runtime estimates do not account for variable completion lengths or padding waste",
+    "Longer KV caches may increase memory use",
+    "Batched and unbatched numerical agreement not yet established"
+  ],
+  "created_utc": "2026-11-28T00:18:45.836909+00:00"
+}

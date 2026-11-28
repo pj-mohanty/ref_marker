@@ -1,0 +1,39 @@
+{
+  "research_goal": "Self-correction framing \u00d7 claim validity interaction",
+  "dataset_id": "Leslie04/parathinker-math-6K",
+  "dataset_revision": "3a7b25410cee23bb2e76450ceecb054d310e2916",
+  "split": "train",
+  "dataset_files": [
+    "train/data-00000-of-00003.arrow",
+    "train/data-00001-of-00003.arrow",
+    "train/data-00002-of-00003.arrow"
+  ],
+  "tokenizer_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "seed": 42,
+  "total_tokenized_records": 5949,
+  "unique_normalized_question_hashes": 5685,
+  "records_with_candidate_boxed_answers": 4993,
+  "records_with_reflection_related_patterns": 5926,
+  "screened_candidates": 4692,
+  "random_sample_size": 10,
+  "diagnostic_shortlist_record_ids": [
+    3433,
+    3983,
+    4158,
+    5208,
+    5387
+  ],
+  "diagnostic_shortlist_size": 5,
+  "factorial_conditions": 20,
+  "model_continuations_completed": 0,
+  "ground_truth_warning": "Dataset-generated candidate boxed answers are not gold labels.",
+  "reflection_warning": "Surface marker matches do not indicate true self-correction.",
+  "intervention_warning": "Claims are templates; context/prefix validity unverified.",
+  "created_utc": "2026-10-30T15:53:52.418466+00:00",
+  "python": "3.13.18",
+  "packages": {
+    "transformers": "4.57.1",
+    "hub": "0.36.0",
+    "datasets": "4.4.1"
+  }
+}

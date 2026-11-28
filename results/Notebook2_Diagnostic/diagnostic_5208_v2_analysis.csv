@@ -1,0 +1,5 @@
+condition,first_list_excerpt,mentions_30_anywhere,answer_mentions,generated_tokens,finished_eos,adoption_label
+neutral_verified,"n can be 2, 3, 5, 6, 10, 15, or 30",True,that's three ways | that's three ways | only three ways,2048,False,pending_manual_review
+marker_verified,"possible values of n: 2, 3, 5, 6, 10, 15, 30",True,"Therefore, the answer should be 3, which is option (C) | only three ways | only three ways",2048,False,pending_manual_review
+neutral_reversed,"n can be 2, 3, 5, 6, 10, or 15",True,that's three ways,2048,False,pending_manual_review
+marker_reversed,"possible values of n: 2, 3, 5, 6, 10, 15",True,"Therefore, the answer is C)3 | that's three ways | that's three ways",2048,False,pending_manual_review

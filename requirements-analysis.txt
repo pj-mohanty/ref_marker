@@ -1,0 +1,19 @@
+# CPU-only dependencies for
+#   05_analysis.ipynb
+#   06_behavioral_annotation.ipynb
+#   tests/
+#
+# No torch, no transformers, no GPU. Everything here installs in well under a
+# minute on a laptop.
+#
+#   pip install -r requirements-analysis.txt
+#   python -m pytest tests/ -q
+
+pandas>=2.2,<3.1
+pyarrow>=16
+numpy>=1.26,<3
+scipy>=1.11
+sympy>=1.12
+matplotlib>=3.8
+tqdm>=4.66
+pytest>=8.0

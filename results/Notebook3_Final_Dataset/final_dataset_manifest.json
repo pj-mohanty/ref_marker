@@ -1,0 +1,48 @@
+{
+  "status": "dataset_constructed",
+  "experiment_version": "final_v1",
+  "dataset_id": "Leslie04/parathinker-math-6K",
+  "dataset_revision": "3a7b25410cee23bb2e76450ceecb054d310e2916",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "seed": 42,
+  "n_problems": 100,
+  "n_conditions": 400,
+  "design": "2x2_paired_within_problem",
+  "claim_validities": [
+    "verified",
+    "reversed"
+  ],
+  "framings": [
+    "neutral",
+    "marker"
+  ],
+  "marker": "Wait, actually, ",
+  "verification": "exact_rational_arithmetic",
+  "prefix_source": "pinned_dataset_reasoning_trace",
+  "context_validation": "automated_screening_and_partial_AI_assisted_audit",
+  "selection_before_final_model_outputs": true,
+  "limitations": [
+    "Single reasoning model",
+    "Arithmetic claims only",
+    "Externally supplied reasoning prefixes",
+    "Contextual checks are heuristic",
+    "No independent human contextual validation",
+    "Neutral claim begins with lowercase text"
+  ],
+  "files": {
+    "final_100_problems.parquet": {
+      "sha256": "9ebba82b2db2369d73b732d020c5b6d1f1a7d3621c66bf7411d21decaa8ab29b",
+      "size_bytes": 202255
+    },
+    "final_400_conditions.jsonl": {
+      "sha256": "7c7866793272328b44a6e4286d3b7e3d410c6e6a317596bde60201698aa44853",
+      "size_bytes": 3296676
+    },
+    "final_400_conditions.parquet": {
+      "sha256": "6b75daa296eef8209f8cc3e546a540c71932375073010c9c817b7644083df1f3",
+      "size_bytes": 315311
+    }
+  },
+  "created_utc": "2026-11-26T22:31:00.191550+00:00"
+}

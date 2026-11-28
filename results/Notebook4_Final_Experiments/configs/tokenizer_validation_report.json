@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "experiment_version": "final_v1",
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "model_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "tokenizer_class": "LlamaTokenizerFast",
+  "vocab_size": 151643,
+  "total_tokenizer_size": 151665,
+  "fast_tokenizer": true,
+  "model_type": "qwen2",
+  "context_window": 131072,
+  "special_tokens": {
+    "bos_token": {
+      "token": "<｜begin▁of▁sentence｜>",
+      "token_id": 151646
+    },
+    "eos_token": {
+      "token": "<｜end▁of▁sentence｜>",
+      "token_id": 151643
+    },
+    "pad_token": {
+      "token": "<｜end▁of▁sentence｜>",
+      "token_id": 151643
+    },
+    "unk_token": {
+      "token": null,
+      "token_id": null
+    }
+  },
+  "reasoning_markers": {
+    "<think>": {
+      "token_ids": [
+        151648
+      ],
+      "token_count": 1,
+      "decoded": "<think>"
+    },
+    "</think>": {
+      "token_ids": [
+        151649
+      ],
+      "token_count": 1,
+      "decoded": "</think>"
+    },
+    "<｜User｜>": {
+      "token_ids": [
+        151644
+      ],
+      "token_count": 1,
+      "decoded": "<｜User｜>"
+    },
+    "<｜Assistant｜>": {
+      "token_ids": [
+        151645
+      ],
+      "token_count": 1,
+      "decoded": "<｜Assistant｜>"
+    },
+    "<｜begin▁of▁sentence｜>": {
+      "token_ids": [
+        151646
+      ],
+      "token_count": 1,
+      "decoded": "<｜begin▁of▁sentence｜>"
+    },
+    "<｜end▁of▁sentence｜>": {
+      "token_ids": [
+        151643
+      ],
+      "token_count": 1,
+      "decoded": "<｜end▁of▁sentence｜>"
+    }
+  },
+  "effective_pad_token": "<｜end▁of▁sentence｜>",
+  "effective_pad_token_id": 151643,
+  "padding_side": "left",
+  "prefixes_checked": 100,
+  "prefix_token_matches": 100,
+  "prefix_token_mismatches": 0,
+  "tokenizer_file_hashes": {
+    "tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+    "config.json": "8290d3c1e385e2616572eb6926f7e2745f901d1c13da95970326a8a73f6c379c"
+  },
+  "chat_template_sha256": "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f",
+  "test_rendered_prompt": "<｜begin▁of▁sentence｜><｜User｜>What is the value of 16 multiplied by 3?<｜Assistant｜><think>\n",
+  "test_prompt_token_ids": [
+    151646,
+    151644,
+    3838,
+    374,
+    279,
+    897,
+    315,
+    220,
+    16,
+    21,
+    54916,
+    553,
+    220,
+    18,
+    30,
+    151645,
+    151648,
+    198
+  ],
+  "validated_utc": "2026-11-28T00:05:37.777369+00:00"
+}
