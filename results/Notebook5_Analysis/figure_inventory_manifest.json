@@ -1,0 +1,8 @@
+{
+  "artifact_type": "figure_inventory",
+  "created_utc": "2026-11-29T08:36:31.147004+00:00",
+  "generated_by": "scripts/build_report_figures.py",
+  "n_figures": 16,
+  "primary_figures_rebuilt": false,
+  "note": "Figures 01-10 are produced by Notebook 05 and were not rebuilt here. Figures 11-16 are built by this script. Every figure has a machine-readable source table of exactly what it draws."
+}

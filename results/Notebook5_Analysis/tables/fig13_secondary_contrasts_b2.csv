@@ -1,0 +1,17 @@
+outcome,contrast,n_problems,mean_difference_pp,ci_lower_pp,ci_upper_pp,n_discordant,p_raw,p_adjusted_holm,significant_after_holm
+disposition_UNRESOLVED,B2_marker_on_false_claims,100,-10.0,-19.02499999999978,-1.0,24.0,0.0647935206479352,1.0,False
+disposition_ADOPT,B2_marker_on_false_claims,100,-3.0,-8.0,2.0,7.0,0.4638536146385361,1.0,False
+incorrect_claim_propagation,B2_marker_on_false_claims,100,-2.0,-8.0,4.0,10.0,0.7575242475752425,1.0,False
+claim_value_propagated,B2_marker_on_false_claims,100,-2.0,-8.0,4.0,10.0,0.7575242475752425,1.0,False
+claim_equation_restated,B2_marker_on_false_claims,100,-1.0,-6.0,3.0,5.0,1.0,1.0,False
+initial_adoption_then_correction,B2_marker_on_false_claims,100,1.0,-4.0,6.0,7.0,1.0,1.0,False
+explicit_verification_attempt,B2_marker_on_false_claims,100,2.0,-5.0,9.0,14.0,0.7969203079692031,1.0,False
+disposition_DOUBT,B2_marker_on_false_claims,100,4.0,-1.0,10.0,8.0,0.2913708629137086,1.0,False
+doubt_cue_present,B2_marker_on_false_claims,100,4.0,-5.0,13.0,20.0,0.5154484551544846,1.0,False
+explicit_recalculation,B2_marker_on_false_claims,100,4.0,-4.0,12.0,16.0,0.4510548945105489,1.0,False
+disposition_REJECT,B2_marker_on_false_claims,100,9.0,0.0,18.0,21.0,0.0762923707629237,1.0,False
+true_value_asserted,B2_marker_on_false_claims,100,9.0,0.0,18.0,21.0,0.0762923707629237,1.0,False
+target_calculation_located,B2_marker_on_false_claims,100,9.0,0.0,18.0,23.0,0.0956904309569043,1.0,False
+contradiction_targets_claim,B2_marker_on_false_claims,100,9.0,-1.0,20.0,29.0,0.1312868713128687,1.0,False
+mathematically_verified_correction,B2_marker_on_false_claims,100,9.0,0.0,18.0,21.0,0.0762923707629237,1.0,False
+resolved,B2_marker_on_false_claims,100,10.0,1.0,19.02499999999964,24.0,0.0647935206479352,1.0,False

@@ -1,0 +1,5 @@
+cell,claim_validity,framing,n_problems,n_conditions
+VN,verified,neutral,100,100
+VM,verified,marker,100,100
+RN,reversed,neutral,100,100
+RM,reversed,marker,100,100

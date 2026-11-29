@@ -1,0 +1,11 @@
+view,condition,n,resolved,coverage
+by_condition,verified_neutral,100,53.0,0.53
+by_condition,verified_marker,100,57.0,0.57
+by_condition,reversed_neutral,100,52.0,0.52
+by_condition,reversed_marker,100,62.0,0.62
+by_stratum,all,400,224.0,0.56
+by_stratum,eos_completed,95,44.0,0.4631578947368421
+by_stratum,truncated,305,180.0,0.5901639344262295
+by_stratum,closed_and_eos,95,44.0,0.4631578947368421
+by_stratum,closed_but_truncated,34,19.0,0.5588235294117647
+by_stratum,never_closed_reasoning,271,161.0,0.5940959409594095

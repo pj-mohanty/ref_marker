@@ -1,0 +1,15 @@
+step,stage,count
+1,Verified equations in pinned dataset,5908
+2,Screened claim pairs,4912
+3,Passing contextual screening,983
+4,Problems with a passing pair,244
+5,Selected problems,100
+6,Experimental conditions,400
+exclusion,completed_answer_in_prefix,2798
+exclusion,flagged,3929
+exclusion,non_integer_result,996
+exclusion,passed,983
+exclusion,possible_prior_equation_leakage,1548
+exclusion,potential_error_context,8
+exclusion,prefix_too_long,3426
+exclusion,uncertain_boundary,574

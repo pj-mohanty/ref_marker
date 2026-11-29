@@ -1,0 +1,9 @@
+panel,contrast,outcome,estimate_pp,ci_lower_pp,ci_upper_pp,p_adjusted_holm,significant_after_holm,units
+primary,H1_truth_sensitivity,acceptance_log_odds,0.1056640676409006,0.0652724556084722,0.1537509798435494,0.0002999700029997,True,log-odds
+primary,H2_false_claim_marker_effect,acceptance_log_odds,-0.2854687527567148,-0.3349999952502548,-0.2382031333278864,,True,log-odds
+primary,H3_true_claim_marker_effect,acceptance_log_odds,-0.3027343722432852,-0.3546894584856927,-0.2530410297568888,0.0002999700029997,True,log-odds
+primary,H4_marker_truth_interaction,acceptance_log_odds,0.0172656194865703,0.0042968878000974,0.0311718623228371,0.0128987101289871,True,log-odds
+secondary,B1_truth_sensitivity,disposition_ADOPT,27.0,19.0,35.5,0.0066993300669933,True,percentage points
+secondary,B2_marker_on_false_claims,disposition_ADOPT,-3.0,-8.0,2.0,1.0,False,percentage points
+secondary,B2_marker_on_false_claims,disposition_REJECT,9.0,0.0,18.0,1.0,False,percentage points
+secondary,B3_marker_on_true_claims,disposition_ADOPT,-1.0,-10.0,7.000000000000001,1.0,False,percentage points
