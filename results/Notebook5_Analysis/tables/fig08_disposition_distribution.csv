@@ -1,0 +1,17 @@
+claim_validity,framing,disposition,n,share
+reversed,marker,ADOPT,6,0.06
+reversed,neutral,ADOPT,9,0.09
+verified,marker,ADOPT,34,0.34
+verified,neutral,ADOPT,35,0.35
+reversed,marker,REJECT,42,0.42
+reversed,neutral,REJECT,33,0.33
+verified,marker,REJECT,12,0.12
+verified,neutral,REJECT,8,0.08
+reversed,marker,DOUBT,14,0.14
+reversed,neutral,DOUBT,10,0.1
+verified,marker,DOUBT,11,0.11
+verified,neutral,DOUBT,10,0.1
+reversed,marker,UNRESOLVED,38,0.38
+reversed,neutral,UNRESOLVED,48,0.48
+verified,marker,UNRESOLVED,43,0.43
+verified,neutral,UNRESOLVED,47,0.47

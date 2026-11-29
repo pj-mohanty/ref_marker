@@ -206,7 +206,7 @@
       }
     }
   },
-  "behavioural_analysis_available": false,
+  "behavioural_analysis_available": true,
   "confirmatory_scope": "H2 only. H1, H3 and H4 are secondary with Holm correction. Moderator splits, subgroup contrasts, alternative tests and all behavioural analyses are exploratory.",
   "measurement_scope": "Forced-choice next-token likelihood under a prompted judgement cue, counterbalanced across response-option order. Not a measure of spontaneous belief or internal reasoning mechanism, and not an unconditional probability of accepting the claim.",
   "tables": [
@@ -221,6 +221,9 @@
     "fig05_effect_sizes_with_ci.csv",
     "fig06_option_order_sensitivity.csv",
     "fig07_absolute_option_probability_mass.csv",
+    "fig08_disposition_distribution.csv",
+    "fig09_verification_and_recovery_rates.csv",
+    "fig10_truncation_and_completion.csv",
     "h2_by_option_order.csv",
     "hypothesis_tests.csv",
     "option_order_stats.csv",
@@ -242,7 +245,13 @@
     "fig06_option_order_sensitivity.pdf",
     "fig06_option_order_sensitivity.png",
     "fig07_absolute_option_probability_mass.pdf",
-    "fig07_absolute_option_probability_mass.png"
+    "fig07_absolute_option_probability_mass.png",
+    "fig08_disposition_distribution.pdf",
+    "fig08_disposition_distribution.png",
+    "fig09_verification_and_recovery_rates.pdf",
+    "fig09_verification_and_recovery_rates.png",
+    "fig10_truncation_and_completion.pdf",
+    "fig10_truncation_and_completion.png"
   ],
-  "created_utc": "2026-11-28T05:20:12.273206+00:00"
+  "created_utc": "2026-11-29T08:28:17.764150+00:00"
 }

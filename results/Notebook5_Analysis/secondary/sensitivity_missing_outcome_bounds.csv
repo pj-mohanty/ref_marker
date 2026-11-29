@@ -1,0 +1,5 @@
+analysis,outcome,contrast,n_problems,n_unresolved_in_RM,n_unresolved_in_RN,observed_difference_pp,lower_bound_pp,upper_bound_pp,assumption,n_unresolved_in_VM,n_unresolved_in_VN
+missing_outcome_bounds,disposition_ADOPT,RM - RN,100,38.0,48.0,-3.0,-51.0,35.0,Manski worst-case: every UNRESOLVED record is assigned the value that pushes the contrast to its extreme. No assumption about why a record is unresolved.,,
+missing_outcome_bounds,disposition_REJECT,RM - RN,100,38.0,48.0,9.0,-39.0,47.0,Manski worst-case: every UNRESOLVED record is assigned the value that pushes the contrast to its extreme. No assumption about why a record is unresolved.,,
+missing_outcome_bounds,disposition_ADOPT,VM - VN,100,,,-1.0,-48.0,42.0,Manski worst-case: every UNRESOLVED record is assigned the value that pushes the contrast to its extreme. No assumption about why a record is unresolved.,43.0,47.0
+missing_outcome_bounds,disposition_REJECT,VM - VN,100,,,4.0,-43.0,47.0,Manski worst-case: every UNRESOLVED record is assigned the value that pushes the contrast to its extreme. No assumption about why a record is unresolved.,43.0,47.0

@@ -1,0 +1,5 @@
+claim_validity,framing,n,eos_rate,reasoning_closed_rate,truncation_rate,mean_generated_tokens,median_generated_tokens
+reversed,marker,100,0.24,0.31,0.76,1879.35,2048.0
+reversed,neutral,100,0.22,0.31,0.78,1935.63,2048.0
+verified,marker,100,0.25,0.33,0.75,1848.32,2048.0
+verified,neutral,100,0.24,0.34,0.76,1885.99,2048.0

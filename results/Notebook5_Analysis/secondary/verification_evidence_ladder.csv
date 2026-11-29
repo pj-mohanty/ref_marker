@@ -1,0 +1,6 @@
+stage,evidence_type,n,denominator,rate
+1_lexical_checking_cue,lexical,181,400,0.4525
+2_target_calculation_located,exact_extraction,135,400,0.3375
+3_true_value_asserted,exact_arithmetic,129,400,0.3225
+4_exact_verified_correction,exact_arithmetic,73,200,0.365
+5_disposition_REJECT,heuristic_classification,95,400,0.2375

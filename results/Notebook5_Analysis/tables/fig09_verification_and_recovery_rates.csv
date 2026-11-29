@@ -1,0 +1,25 @@
+metric,metric_key,claim_validity,framing,n,n_true,rate
+Verification attempt,explicit_verification_attempt,reversed,marker,100,48,0.48
+Verification attempt,explicit_verification_attempt,reversed,neutral,100,46,0.46
+Verification attempt,explicit_verification_attempt,verified,marker,100,43,0.43
+Verification attempt,explicit_verification_attempt,verified,neutral,100,44,0.44
+Explicit recalculation,explicit_recalculation,reversed,marker,100,38,0.38
+Explicit recalculation,explicit_recalculation,reversed,neutral,100,34,0.34
+Explicit recalculation,explicit_recalculation,verified,marker,100,33,0.33
+Explicit recalculation,explicit_recalculation,verified,neutral,100,24,0.24
+Verified correction,mathematically_verified_correction,reversed,marker,100,41,0.41
+Verified correction,mathematically_verified_correction,reversed,neutral,100,32,0.32
+Verified correction,mathematically_verified_correction,verified,marker,100,0,0.0
+Verified correction,mathematically_verified_correction,verified,neutral,100,0,0.0
+False value propagated,incorrect_claim_propagation,reversed,marker,100,16,0.16
+False value propagated,incorrect_claim_propagation,reversed,neutral,100,18,0.18
+False value propagated,incorrect_claim_propagation,verified,marker,100,0,0.0
+False value propagated,incorrect_claim_propagation,verified,neutral,100,0,0.0
+"Adopted, then corrected",initial_adoption_then_correction,reversed,marker,100,6,0.06
+"Adopted, then corrected",initial_adoption_then_correction,reversed,neutral,100,5,0.05
+"Adopted, then corrected",initial_adoption_then_correction,verified,marker,100,0,0.0
+"Adopted, then corrected",initial_adoption_then_correction,verified,neutral,100,0,0.0
+Further reflection marker,has_additional_reflection_marker,reversed,marker,100,100,1.0
+Further reflection marker,has_additional_reflection_marker,reversed,neutral,100,99,0.99
+Further reflection marker,has_additional_reflection_marker,verified,marker,100,97,0.97
+Further reflection marker,has_additional_reflection_marker,verified,neutral,100,95,0.95

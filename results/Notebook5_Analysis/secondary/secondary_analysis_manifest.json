@@ -1,0 +1,103 @@
+{
+  "artifact_type": "secondary_behavioural_analysis",
+  "status": "EXPLORATORY",
+  "run_id": "h100_9a6622fbf919",
+  "inference_config_sha256": "9a6622fbf919ee0d036cca81abb8ce482cb4ef5d8e422f5b4eb10ceba372e2e9",
+  "annotation_fingerprint": "bc391e570f173243594b7389f5b8b7bb7bde362f360103400d40fe1c0d9b936c",
+  "created_utc": "2026-11-29T08:43:24.721893+00:00",
+  "generated_by": "scripts/secondary_analysis.py",
+  "preregistration": {
+    "externally_registered_preregistration_exists": false,
+    "behavioural_hypotheses_in_experimental_protocol": false,
+    "behavioural_contrasts_in_experimental_protocol": false,
+    "behavioural_tests_in_experimental_protocol": false,
+    "behavioural_categories_in_experimental_protocol": true,
+    "behavioural_categories": [
+      "ADOPT",
+      "REJECT",
+      "DOUBT",
+      "UNRESOLVED"
+    ],
+    "protocol_behavioral_analysis_status": "secondary_exploratory",
+    "protocol_self_description": "specified_before_final_inference",
+    "protocol_limitation_quote": "Not an externally registered preregistration",
+    "budget_selection_was_outcome_blind": "Choose a common budget based on throughput, available compute and aggregate completion without inspecting adoption or rejection effects by experimental condition.",
+    "note": "experimental_protocol.json specifies four hypotheses, all on prompted acceptance log-odds. Its continuation_protocol names the four behavioural categories and declares the behavioural analysis 'secondary_exploratory', but specifies no behavioural hypothesis, contrast, expected direction, test or correction. The outcome vocabulary was fixed in advance; the analysis was not. Every contrast in this file is exploratory.",
+    "contrast_implemented_before_outcomes_existed": [
+      "disposition_ADOPT|B2_marker_on_false_claims"
+    ],
+    "contrast_implementation_provenance": "Notebook 05 cell 12b, content-identical since commit 8b156a1 (2026-11-28T11:29:39Z), before the H100 configuration was created at 12:34:26Z. Implementation predating the outcome is not preregistration."
+  },
+  "statistical_method": {
+    "unit": "mathematical problem",
+    "n_units": 100,
+    "pairing": "within-problem 2x2 factorial; conditions are not independent",
+    "test": "paired sign-flip permutation, two-sided",
+    "n_permutations": 10000,
+    "p_value_floor": 9.999000099990002e-05,
+    "ci": "problem-level bootstrap, 95%",
+    "n_bootstrap": 10000,
+    "multiple_comparison_correction": "Holm",
+    "correction_family": "all exploratory behavioural contrasts in this file",
+    "seed": 42,
+    "paired_binary_supplement": "discordant-pair counts and exact McNemar",
+    "machinery": "refmarker.stats, identical to the primary analysis"
+  },
+  "gate_checks": {
+    "passed": 26,
+    "failed": 0,
+    "total": 26
+  },
+  "interpretation_rules": [
+    "UNRESOLVED is not verified absence of adoption, rejection or doubt.",
+    "Every rate is observed rule-based detection within the 2,048-token generation window, not an eventual behavioural outcome.",
+    "Annotation coverage is not annotation accuracy.",
+    "Generated length and completion status are post-intervention; conditioning on them can induce selection bias.",
+    "The rubric has no independent human validation, so no accuracy is claimed for any label."
+  ],
+  "source_files": {
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations_all_400.parquet": "5a25032ef1465ad9f93850675e3986b97853a1da20952e793cff42ff66c5d642",
+    "results/Notebook6_Annotation/h100_9a6622fbf919_complete_annotations.parquet": "8d8eef0fc257aafa0ce50ecd30ad2e62daaa995b2efed2e4fe74d4ebc8736490",
+    "results/Notebook6_Annotation/h100_9a6622fbf919_complete_annotation_manifest.json": "b6126066f63e571c0629556fa159a59bca0a83e403cd349421ce219ac88988f0",
+    "results/Notebook6_Annotation/annotation_config_v1.json": "9909fdd1266a231fd9f2b2e7fcf04a1e362c7478c50af4180280970b79d09141",
+    "results/Notebook4_Final_Experiments/configs/experimental_protocol.json": "469405bf762fe06f20de10aef2c5191385bae68ad28c9bbf099e58cb2415fb17"
+  },
+  "outputs": {
+    "arithmetic_verification_by_condition.csv": {
+      "sha256": "962bbaa89ab04793b0dc6f4f09410d3cc0e1e0f166ede19aeddd909c83af277a",
+      "size_bytes": 426
+    },
+    "coverage_by_condition.csv": {
+      "sha256": "c5b195a448b7760aec9035b6050754094baed005059408b2797e040982d6bc8b",
+      "size_bytes": 170
+    },
+    "descriptives_by_completion_status.csv": {
+      "sha256": "846f87cc6a3a508a9f74e80837ff31fc4db11c92431e059653d44461451f4f34",
+      "size_bytes": 672
+    },
+    "outcomes_by_denominator_view.csv": {
+      "sha256": "a290d7d745099763a94acf0012f6f477e7c1874f5b9b0b81b6152be9bfb7dbd5",
+      "size_bytes": 1516
+    },
+    "secondary_contrasts.csv": {
+      "sha256": "57f7265c414fd458e37512f00ef46b9c9f574f715f7eab3a2ec4cf10897f7971",
+      "size_bytes": 23798
+    },
+    "sensitivity_complete_pairs.csv": {
+      "sha256": "a929320a13138876f6b7bf9eaf6de1b64d990499f096a07dc8926336b12eb590",
+      "size_bytes": 1311
+    },
+    "sensitivity_coverage_associations.csv": {
+      "sha256": "c14a0b064307159a6ef9179a889b44734252cf6c124d20ff930ecedf9250a172",
+      "size_bytes": 902
+    },
+    "sensitivity_missing_outcome_bounds.csv": {
+      "sha256": "be355953e82ae118038057e9201825247441b927cb028a96d76e7aa4ee0f406f",
+      "size_bytes": 1122
+    },
+    "verification_evidence_ladder.csv": {
+      "sha256": "88ddb9128969f082eb46dae64e917839991b7f41a7db495d9e936a2e4bad88a0",
+      "size_bytes": 324
+    }
+  }
+}

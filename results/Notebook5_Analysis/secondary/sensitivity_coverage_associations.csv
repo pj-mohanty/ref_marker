@@ -1,0 +1,5 @@
+analysis,variable,point_biserial_r,p_value,mean_when_resolved,mean_when_unresolved,n,caveat
+coverage_association,generated_token_count,0.10764008426883129,0.03137204926603603,1920.9330357142858,1844.5454545454545,400,"condition-level, not paired; these variables are post-intervention outcomes"
+coverage_association,target_calculation_located,0.3663939295389624,3.7384496822810745e-14,0.49107142857142855,0.14204545454545456,400,"condition-level, not paired; these variables are post-intervention outcomes"
+coverage_association,n_equations_found,0.011399736878469577,0.8201993267290052,55.035714285714285,54.27840909090909,400,"condition-level, not paired; these variables are post-intervention outcomes"
+coverage_association,truncated,0.10888191567893732,0.029458167253876767,0.8035714285714286,0.7102272727272727,400,"condition-level, not paired; these variables are post-intervention outcomes"

@@ -1,0 +1,5 @@
+condition,n,lexical_verification_cue,lexical_recalculation_cue,target_calculation_located,true_value_asserted,contradiction_targets_claim,exact_verified_correction,equations_extracted,evaluator_abstentions,resolved
+reversed_marker,100,48,38,44,41,36,41.0,5589,3730,62
+reversed_neutral,100,46,34,35,32,27,32.0,5475,3362,52
+verified_marker,100,43,33,31,31,23,,5361,3487,57
+verified_neutral,100,44,24,25,25,19,,5456,3555,53
