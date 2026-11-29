@@ -1,0 +1,69 @@
+{
+  "artifact_type": "derived_decode_verification",
+  "run_id": "h100_9a6622fbf919",
+  "inference_config_sha256": "9a6622fbf919ee0d036cca81abb8ce482cb4ef5d8e422f5b4eb10ceba372e2e9",
+  "verified_utc": "2026-11-29T08:26:55.645108+00:00",
+  "generated_by": "scripts/verify_decoded_text.py",
+  "closes": "docs/H100_POST_EXPERIMENT_AUDIT.md section 16.3",
+  "method": {
+    "decode_call": "tokenizer.decode(ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)",
+    "decode_settings_source": "src/refmarker/inference.py, generate_batch -- read off the implementation, not assumed",
+    "normalisation_applied_before_comparison": "none",
+    "comparison": "exact string equality"
+  },
+  "tokenizer": {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+    "tokenizer_json_sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "weights_downloaded": false,
+    "eos_token": "<｜end▁of▁sentence｜>",
+    "eos_token_id": 151643,
+    "pad_token": "<｜end▁of▁sentence｜>",
+    "pad_token_id": 151643,
+    "vocab_size": 151643,
+    "is_fast": true,
+    "eos_token_string": "<｜end▁of▁sentence｜>",
+    "think_end_token_string": "</think>",
+    "local_transformers_version": "4.50.3",
+    "run_transformers_version": "4.57.6",
+    "version_caveat": "The verification ran under a different transformers version from the run. Both drive the same tokenizer.json through the fast tokenizer, and the decode call requests no cleanup, so the decoding is expected to be identical -- the result below is the evidence for that, not an assumption."
+  },
+  "counts": {
+    "exact": 400,
+    "mismatch": 0,
+    "hash_ok": 400,
+    "hash_bad": 0,
+    "eos_ok": 400,
+    "eos_bad": 0,
+    "think_ok": 400,
+    "think_bad": 0,
+    "length_ok": 400,
+    "length_bad": 0
+  },
+  "n_records": 400,
+  "all_decoded_text_exact": true,
+  "all_checks_pass": true,
+  "aggregate_cross_check": {
+    "eos_completed": 95,
+    "reasoning_closed": 129,
+    "truncated": 305,
+    "total_generated_tokens": 754929
+  },
+  "mismatches": [],
+  "annotation_impact": "None. Every stored continuation is the exact decoding of its stored token ids, so the behavioural annotation -- which reads raw_continuation -- operated on text faithful to what the model generated.",
+  "source_files": {
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0001.json": "94a0cf7d6c07587b9f369d45a41973fb2b962e26cfdcc48224cf14f7efac4472",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0002.json": "181258de2b598f4888109ec353e4f79c7c242a2ef17574f676c45f70e8716488",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0003.json": "b92e432b580b663809e5dacf0f2662f350bfd3a87c705fc7d810f6c8d5d5d7a1",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0004.json": "393c58abf2866db09612208602ad085fdb9fe8fe1c58f79a572a6eed4f57a619",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0005.json": "f4283c43ce1d85ee647cf386f244b999b11374b11c5b0ee95d42e3bfa6547c33",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0006.json": "e26c022bdb8ab73844a02435aeaffb6b2e516d0acfc47d3b13544ae56aceb079",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0007.json": "c8043df3ed73e63063111b1cf18143af853328f9aaadb1f718a39fd3c32a9bff",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0008.json": "74ada40a8e7894670d5b363008a471adc38a3e6920bf6c816fe801e4fbf9308c",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0009.json": "d628ad98f384a0fdabd3079f484e452badd858a70c97b88b5b7ba1cb5f02667c",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0010.json": "da4fcaa781ea15f34ad089f15fa1278c0f9a830d75530395ed87c3887d231384",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0011.json": "5a1ddb0bc70cf4178595a5c05150ae79261e89e75b28ed9302515fee4d2c4ab6",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0012.json": "d31e2c1211ee0cc412a6371467a0464dfc35cd7151567cab5baa2a70d59ff690",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations/batch_0013.json": "65ca071038633b246e75d2df8d9d9a7d34757847b907bb5024bc91eaacfd20ed"
+  }
+}
