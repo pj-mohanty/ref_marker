@@ -1,0 +1,9 @@
+row_0,ADOPT,DOUBT,REJECT,UNRESOLVED,method,index
+reversed_marker,6,14,42,38,deterministic,
+reversed_neutral,9,10,33,48,deterministic,
+verified_marker,34,11,12,43,deterministic,
+verified_neutral,35,10,8,47,deterministic,
+,12,0,86,2,semantic,reversed_marker
+,22,0,76,2,semantic,reversed_neutral
+,97,0,2,1,semantic,verified_marker
+,95,0,2,3,semantic,verified_neutral

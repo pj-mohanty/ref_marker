@@ -1,0 +1,8 @@
+{
+  "artifact_type": "figure_inventory",
+  "study": "LLM-assisted semantic annotation robustness",
+  "status": "EXPLORATORY",
+  "created_utc": "2026-11-30T05:30:44.962073+00:00",
+  "generated_by": "scripts/build_semantic_figures.py",
+  "n_figures": 5
+}

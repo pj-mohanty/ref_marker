@@ -1,0 +1,94 @@
+{
+  "artifact_type": "cross_method_comparison",
+  "status": "POST-HOC EXPLORATORY -- LLM-assisted annotation robustness study",
+  "is_human_validation": false,
+  "created_utc": "2026-11-30T05:28:47.405324+00:00",
+  "generated_by": "scripts/compare_annotation_methods.py",
+  "run_id": "h100_9a6622fbf919",
+  "inference_config_sha256": "9a6622fbf919ee0d036cca81abb8ce482cb4ef5d8e422f5b4eb10ceba372e2e9",
+  "gate_checks": {
+    "passed": 7,
+    "failed": 0
+  },
+  "agreement": {
+    "n": 400,
+    "observed_agreement": 0.3925,
+    "expected_agreement": 0.22601249999999998,
+    "cohens_kappa": 0.21510360309436524,
+    "se": 0.03154489086191578,
+    "ci_lower": 0.1532756170050103,
+    "ci_upper": 0.2769315891837202
+  },
+  "agreement_among_jointly_resolved": {
+    "n": 223,
+    "observed_agreement": 0.672645739910314,
+    "expected_agreement": 0.39679060507953107,
+    "cohens_kappa": 0.45731239790645745,
+    "se": 0.052093275779181464,
+    "ci_lower": 0.3552095773792618,
+    "ci_upper": 0.5594152184336532
+  },
+  "coverage": {
+    "n_total": 400,
+    "deterministic_resolved": 224,
+    "deterministic_coverage": 0.56,
+    "semantic_resolved": 392,
+    "semantic_coverage": 0.98,
+    "resolved_by_both": 223,
+    "resolved_by_deterministic_only": 1,
+    "resolved_by_semantic_only": 169,
+    "unresolved_by_both": 7,
+    "agreement_among_jointly_resolved": 0.672645739910314,
+    "kappa_among_jointly_resolved": 0.45731239790645745,
+    "n_jointly_resolved": 223
+  },
+  "unresolved_resolution": {
+    "n_deterministic_unresolved": 176,
+    "n_resolved_by_semantic": 169,
+    "share_resolved_by_semantic": 0.9602272727272727,
+    "still_unresolved": 7,
+    "semantic_ADOPT": 103,
+    "semantic_REJECT": 66,
+    "semantic_DOUBT": 0
+  },
+  "n_disagreements": 243,
+  "statistical_method": {
+    "unit": "mathematical problem",
+    "n_units": 100,
+    "test": "paired sign-flip permutation, two-sided",
+    "n_permutations": 10000,
+    "n_bootstrap": 10000,
+    "seed": 42,
+    "multiple_comparison_correction": "Holm",
+    "correction_family": "all 48 semantic contrasts",
+    "machinery": "refmarker.stats, same as the primary and deterministic analyses"
+  },
+  "interpretation_rules": [
+    "Neither method is ground truth. All agreement figures are agreement-relative; no accuracy is established.",
+    "Cross-method agreement does not establish human-validated accuracy.",
+    "Higher semantic coverage does not imply higher accuracy.",
+    "Significance under one method and non-significance under the other does not establish a significant difference between methods.",
+    "The annotators are Claude models, not independent human annotators.",
+    "All contrasts here are post-hoc and exploratory."
+  ],
+  "source_files": {
+    "results/Notebook7_Semantic_Annotation/semantic_annotations.parquet": "11dc81bbb705d425a4bb34eebdab6019ffa79abe08d7df524284897b7f205eb5",
+    "results/Notebook6_Annotation/h100_9a6622fbf919_complete_annotations.parquet": "8d8eef0fc257aafa0ce50ecd30ad2e62daaa995b2efed2e4fe74d4ebc8736490",
+    "results/Notebook4_Final_Experiments/results/h100_9a6622fbf919/continuations_all_400.parquet": "5a25032ef1465ad9f93850675e3986b97853a1da20952e793cff42ff66c5d642"
+  },
+  "outputs": {
+    "agreement_by_stratum.csv": "2e936e07601c4df3063cb308d66a6ae0fab2f29c2fef16dbce995075d2dc54e5",
+    "confusion_matrix.csv": "4d6b4abf3aec1a1018cd386bf560d7155e24c6bc0ac7268d6a87e9fbb83ac3c7",
+    "coverage_comparison.csv": "272f7a9d7fda6f168a51c80111b5a245ef331cbf6d5be66e309011b565bcc76e",
+    "disagreement_examples.csv": "7184d828e9b1b67941099bc39697fb64a34351c7dce878e651e7d806f3ff163f",
+    "disagreement_patterns.csv": "a94226d89ded0a63b2a71c58dfae93d5b1948a860d5868d3983f2e330de069f9",
+    "method_comparison.csv": "32d83fd1b29467837e7c54833e770511864846eddb0941a75f4cd900976b13ee",
+    "per_category_agreement.csv": "9c5f06f07ab6d435e2a96d6bf2af74e498ce10d905648997601c67599e9ddc45",
+    "semantic_annotations.csv": "bc41844ae82f78851bba91c36e103bba7ae83bc8e8d1c87b6964c3f9409928d4",
+    "semantic_contrasts.csv": "0f8b4f7b18817946356d6b0ee5efe3ee64017a3415ce8d67d7d3f8705b1f6e12",
+    "semantic_disposition_counts.csv": "26f14bd18c05ecfaa33d177db6589726bc3c56b3388b524efe0e543d77a87787",
+    "unresolved_resolution.csv": "e3aa6e98953ae1954cc1106c1bb3ba287360dd9134bee61ef13ca64400c3add0",
+    "unresolved_resolution_by_condition.csv": "3a91ecf34c5e0c4b015cb03b85037e83d2165500df6944923c786eb441e473f0",
+    "unresolved_resolution_by_truncation.csv": "e8c223b826d43619f918d55defc38f7fde9d7b536b021ecb239f00619baa4500"
+  }
+}

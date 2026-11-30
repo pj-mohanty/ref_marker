@@ -1,0 +1,6 @@
+n_deterministic_unresolved,n_resolved_by_semantic,share_resolved_by_semantic,still_unresolved,semantic_ADOPT,semantic_REJECT,semantic_DOUBT,panel,condition,n,resolved_by_semantic,rate
+176.0,169.0,0.9602272727272728,7.0,103.0,66.0,0.0,overall,,,,
+,,,,,,,by_condition,reversed_marker,38.0,37.0,0.9736842105263158
+,,,,,,,by_condition,reversed_neutral,48.0,46.0,0.9583333333333334
+,,,,,,,by_condition,verified_marker,43.0,42.0,0.9767441860465116
+,,,,,,,by_condition,verified_neutral,47.0,44.0,0.9361702127659576

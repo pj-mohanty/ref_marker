@@ -1,0 +1,17 @@
+disposition,contrast,deterministic_pp,deterministic_ci,deterministic_p_holm,deterministic_sig,semantic_pp,semantic_ci,semantic_p_holm,semantic_sig,same_sign
+ADOPT,B1_truth_sensitivity,27.0,"[19.0, 35.5]",0.0066993300669933,True,79.0,"[72.0, 86.0]",0.0047995200479952005,True,True
+ADOPT,B2_marker_on_false_claims,-3.0,"[-8.0, 2.0]",1.0,False,-10.0,"[-18.0, -3.0]",0.7584241575842416,False,True
+ADOPT,B3_marker_on_true_claims,-1.0,"[-10.0, 7.0]",1.0,False,2.0,"[-2.0, 6.0]",1.0,False,False
+ADOPT,B4_marker_truth_interaction,-2.0,"[-11.0, 7.0]",1.0,False,-12.0,"[-21.0, -4.0]",0.4293570642935706,False,True
+REJECT,B1_truth_sensitivity,-27.500000000000004,"[-36.0, -19.0]",0.0066993300669933,True,-79.0,"[-85.5, -72.0]",0.0047995200479952005,True,True
+REJECT,B2_marker_on_false_claims,9.0,"[0.0, 18.0]",1.0,False,10.0,"[2.0, 18.0]",0.7775222477752225,False,True
+REJECT,B3_marker_on_true_claims,4.0,"[-4.0, 12.0]",1.0,False,0.0,"[-3.0, 3.0]",1.0,False,False
+REJECT,B4_marker_truth_interaction,5.0,"[-6.0, 16.0]",1.0,False,10.0,"[2.0, 18.0]",0.9919008099190081,False,True
+DOUBT,B1_truth_sensitivity,-1.5,"[-7.5, 4.5]",1.0,False,0.0,"[0.0, 0.0]",1.0,False,False
+DOUBT,B2_marker_on_false_claims,4.0,"[-1.0, 10.0]",1.0,False,0.0,"[0.0, 0.0]",1.0,False,False
+DOUBT,B3_marker_on_true_claims,1.0,"[-4.0, 6.0]",1.0,False,0.0,"[0.0, 0.0]",1.0,False,False
+DOUBT,B4_marker_truth_interaction,3.0,"[-5.0, 11.0]",1.0,False,0.0,"[0.0, 0.0]",1.0,False,False
+UNRESOLVED,B1_truth_sensitivity,2.0,"[-8.0, 11.5]",1.0,False,0.0,"[-1.5, 1.5]",1.0,False,False
+UNRESOLVED,B2_marker_on_false_claims,-10.0,"[-19.0, -1.0]",1.0,False,0.0,"[-3.0, 3.0]",1.0,False,False
+UNRESOLVED,B3_marker_on_true_claims,-4.0,"[-14.0, 6.0]",1.0,False,-2.0,"[-5.0, 0.0]",1.0,False,True
+UNRESOLVED,B4_marker_truth_interaction,-6.0,"[-19.0, 6.0]",1.0,False,2.0,"[0.0, 5.0]",1.0,False,False

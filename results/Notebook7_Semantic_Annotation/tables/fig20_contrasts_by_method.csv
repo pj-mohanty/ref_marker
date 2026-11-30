@@ -1,0 +1,17 @@
+disposition,contrast,deterministic_pp,deterministic_ci,deterministic_p_holm,deterministic_sig,semantic_pp,semantic_ci,semantic_p_holm,semantic_sig,same_sign,row
+ADOPT,B1_truth_sensitivity,27.0,"[19.0, 35.5]",0.0066993300669933,True,79.0,"[72.0, 86.0]",0.0047995200479952,True,True,"ADOPT
+truth"
+ADOPT,B2_marker_on_false_claims,-3.0,"[-8.0, 2.0]",1.0,False,-10.0,"[-18.0, -3.0]",0.7584241575842416,False,True,"ADOPT
+marker | false"
+REJECT,B1_truth_sensitivity,-27.500000000000004,"[-36.0, -19.0]",0.0066993300669933,True,-79.0,"[-85.5, -72.0]",0.0047995200479952,True,True,"REJECT
+truth"
+REJECT,B2_marker_on_false_claims,9.0,"[0.0, 18.0]",1.0,False,10.0,"[2.0, 18.0]",0.7775222477752225,False,True,"REJECT
+marker | false"
+DOUBT,B1_truth_sensitivity,-1.5,"[-7.5, 4.5]",1.0,False,0.0,"[0.0, 0.0]",1.0,False,False,"DOUBT
+truth"
+DOUBT,B2_marker_on_false_claims,4.0,"[-1.0, 10.0]",1.0,False,0.0,"[0.0, 0.0]",1.0,False,False,"DOUBT
+marker | false"
+UNRESOLVED,B1_truth_sensitivity,2.0,"[-8.0, 11.5]",1.0,False,0.0,"[-1.5, 1.5]",1.0,False,False,"UNRESOLVED
+truth"
+UNRESOLVED,B2_marker_on_false_claims,-10.0,"[-19.0, -1.0]",1.0,False,0.0,"[-3.0, 3.0]",1.0,False,False,"UNRESOLVED
+marker | false"

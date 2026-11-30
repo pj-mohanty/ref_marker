@@ -1,0 +1,2 @@
+n_total,deterministic_resolved,deterministic_coverage,semantic_resolved,semantic_coverage,resolved_by_both,resolved_by_deterministic_only,resolved_by_semantic_only,unresolved_by_both,agreement_among_jointly_resolved,kappa_among_jointly_resolved,n_jointly_resolved
+400,224,0.56,392,0.98,223,1,169,7,0.672645739910314,0.45731239790645745,223
