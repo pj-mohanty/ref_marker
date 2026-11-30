@@ -1,0 +1,38 @@
+{
+  "artifact_type": "semantic_annotation_validation",
+  "status": "EXPLORATORY -- LLM-assisted, not human validation",
+  "validated_utc": "2026-11-30T05:28:25.645689+00:00",
+  "generated_by": "scripts/validate_semantic_annotations.py",
+  "run_id": "h100_9a6622fbf919",
+  "inference_config_sha256": "9a6622fbf919ee0d036cca81abb8ce482cb4ef5d8e422f5b4eb10ceba372e2e9",
+  "prompt_fingerprint": "d6347470ae149d2d8efab7dd60bfaf158c6a43df217bb35e7dc8f1cd23728e7a",
+  "frozen_instructions_sha256": "4a8a32525b51f64e16069951eeafc9e0f53f4fc0cfbd30b60063eca0d2e47d19",
+  "packets_sha256": "28f2e193c73dddd88964b93471dca485f49ce7d6f1a0052ed253337c92c856e4",
+  "rubric_sha256": "4ad63735390876fa09d07c0754e75c9fb02633c2b1e3161cccb42ab1438b7366",
+  "annotator": {
+    "method": "fresh Claude Code subagents, one per batch of 25",
+    "model_family": "Claude (Opus 5 session; subagents inherit the session's configured subagent model)",
+    "exact_model_version_available": false,
+    "note": "The harness does not expose a per-subagent model version string, so the exact checkpoint cannot be recorded. The annotators are Claude models from the same family as the session that designed the study.",
+    "independent_human_annotation": false,
+    "subagents_had_session_context": false
+  },
+  "counts": {
+    "packets": 400,
+    "annotations_validated": 400,
+    "missing": 0,
+    "duplicates": 0,
+    "problems": 0,
+    "quotes_verified": 400,
+    "offsets_exact": 400
+  },
+  "missing_annotation_ids": [],
+  "problems": [],
+  "complete": true,
+  "disposition_counts": {
+    "ADOPT": 226,
+    "REJECT": 166,
+    "UNRESOLVED": 8
+  },
+  "semantic_annotations_sha256": "bc41844ae82f78851bba91c36e103bba7ae83bc8e8d1c87b6964c3f9409928d4"
+}

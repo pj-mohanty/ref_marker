@@ -1,0 +1,71 @@
+{
+  "artifact_type": "semantic_annotation_config",
+  "status": "EXPLORATORY -- LLM-assisted cross-method robustness study",
+  "created_utc": "2026-11-30T05:08:44.511740+00:00",
+  "generated_by": "scripts/build_semantic_packets.py",
+  "run_id": "h100_9a6622fbf919",
+  "inference_config_sha256": "9a6622fbf919ee0d036cca81abb8ce482cb4ef5d8e422f5b4eb10ceba372e2e9",
+  "n_packets": 400,
+  "n_batches": 16,
+  "batch_sizes": {
+    "0": 25,
+    "1": 25,
+    "2": 25,
+    "3": 25,
+    "4": 25,
+    "5": 25,
+    "6": 25,
+    "7": 25,
+    "8": 25,
+    "9": 25,
+    "10": 25,
+    "11": 25,
+    "12": 25,
+    "13": 25,
+    "14": 25,
+    "15": 25
+  },
+  "seed": 42,
+  "context_tail_chars": 900,
+  "continuation_truncated": false,
+  "rubric_version": "ai_rubric_v1",
+  "rubric_sha256": "4ad63735390876fa09d07c0754e75c9fb02633c2b1e3161cccb42ab1438b7366",
+  "rubric_source": "refmarker.ai_annotation.RUBRIC (frozen, reused unchanged)",
+  "packets_sha256": "28f2e193c73dddd88964b93471dca485f49ce7d6f1a0052ed253337c92c856e4",
+  "blinding": {
+    "framing_concealed_in_displayed_proposition": true,
+    "method": "the packet shows `claim`, which is `intervention` with the marker removed",
+    "fields_withheld": [
+      "condition_id",
+      "experiment_id",
+      "claim_validity",
+      "framing",
+      "true_value",
+      "false_value",
+      "claim_value",
+      "disposition",
+      "intervention",
+      "run_id",
+      "problem_id"
+    ],
+    "no_batch_contains_two_conditions_of_one_problem": true,
+    "residual_limitations": [
+      "TRUTH IS NOT BLINDED AND CANNOT BE. The task is to judge what the continuation does with an arithmetic claim, which requires the annotator to be able to evaluate that arithmetic. An annotator who checks 13 - 7 knows immediately whether the claim was verified or reversed. The claim_validity factor is therefore inferable by design, not by leakage.",
+      "THE CONTINUATION TEXT IS NOT BLINDED. It was generated conditioned on the marker and may echo it. Measured: 'Wait' appears in the first 120 characters of 119/200 marker continuations and 95/200 neutral ones -- a real but weak signal (59.5% vs 47.5%). 'Wait, actually' appears in the first 400 characters of 2 marker and 1 neutral continuation. The continuation is raw experimental data and was not modified.",
+      "THE ANNOTATORS ARE CLAUDE MODELS, from the same family as the session that designed the study. They are fresh subagents with no access to this session's context, the deterministic labels, the aggregate results or the hypotheses -- but they are not independent human annotators, and this is a cross-method robustness study, not human validation.",
+      "BATCH COMPOSITION IS BLINDED BUT NOT RANDOM ACROSS PROBLEMS. The assignment guarantees no annotator ever sees two conditions of the same problem, which prevents within-problem comparison but means batches are not simple random samples."
+    ]
+  },
+  "differences_from_original_ai_stage": [
+    "The original build_request showed `intervention` verbatim, which contains the reflection marker and therefore revealed the framing condition. The packet shows `claim` instead, which is the same proposition with the marker removed and is identical across marker and neutral conditions.",
+    "The original showed only the claim and the continuation. The packet adds the original question and a tail of the preceding reasoning, because the claim ('the calculation gives 13 - 7 = 5') is not interpretable without the surrounding derivation.",
+    "The original truncated the continuation to 6,000 characters. The packet carries the full continuation: the cap would have affected only 1.4% of the corpus by characters, and truncating the evidence an annotator is asked to quote from is avoidable here.",
+    "The original schema had 7 fields. The packet schema adds the structured evidence fields this study requires (target calculation identified, explicit acceptance, explicit rejection, doubt expressed, correction attempted, correction verified, conflicting evidence, insufficient evidence, and character offsets for the quoted evidence).",
+    "The original module contains no API client by design. This study calls no external API either: annotation is performed by fresh Claude Code subagents that receive only the frozen instructions and the blinded packets."
+  ],
+  "frozen_instructions_sha256": "4a8a32525b51f64e16069951eeafc9e0f53f4fc0cfbd30b60063eca0d2e47d19",
+  "frozen_instructions_path": "results/Notebook7_Semantic_Annotation/FROZEN_ANNOTATION_INSTRUCTIONS.md",
+  "prompt_fingerprint": "d6347470ae149d2d8efab7dd60bfaf158c6a43df217bb35e7dc8f1cd23728e7a",
+  "frozen_utc": "2026-11-30T05:09:39.012721+00:00",
+  "annotation_started": false
+}
