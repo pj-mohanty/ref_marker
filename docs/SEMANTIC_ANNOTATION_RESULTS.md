@@ -93,6 +93,10 @@ same file as the deterministic decision tree and would have anchored them.
 
 ## 4. Blinding procedure and limitations
 
+**Blinding was partial, not complete, and is not claimed to be complete.**
+The framing factor is concealed in the *displayed proposition*; it is not
+removed from the *raw continuation*, which retains indirect cues.
+
 **Concealed:** condition ids, `claim_validity`, `framing`, true/false/claimed
 values, deterministic labels, aggregate results, likelihood scores,
 hypotheses. The displayed proposition is `claim`, which is byte-identical
@@ -134,6 +138,11 @@ produced a rationale and a quote.
 | Character offsets exact (`continuation[start:end] == quote`) | **400 / 400** |
 | Schema violations, duplicates, missing records | **0** |
 | Annotations carrying a quote | 394 / 400 |
+
+**These checks establish evidence traceability, not annotation correctness.**
+Every label points at text that exists in the saved continuation and can be
+re-read at the recorded offsets. Whether the label drawn from that text is the
+right one is exactly what no check here can tell you.
 
 ### Dispositions
 
@@ -254,7 +263,7 @@ So the semantic labels track truth closely but are **not** a restatement of
 it: 11.5% of records deviate, and in the right places — the pass records the
 model adopting false claims 34 times and rejecting true ones 4 times.
 
-**The decisive comparison.** Among records each method actually resolved:
+**A descriptive comparison.** Among records each method actually resolved:
 
 | Claim | Method | n | ADOPT | REJECT |
 |---|---|---:|---:|---:|
@@ -263,15 +272,21 @@ model adopting false claims 34 times and rejecting true ones 4 times.
 | verified (true) | deterministic | 89 | 78% | 22% |
 | verified (true) | semantic | 196 | 98% | 2% |
 
-**On false claims the two methods find an identical 17:83 split, over
-denominators that differ by a factor of 2.2.** The 169 records the semantic
-pass rescued are not a different population: among those, false claims split
-25% ADOPT / 75% REJECT — close to the same ratio.
+On false claims the two methods report the same 17:83 split over denominators
+differing by a factor of 2.2, and the 169 rescued records split 25:75 — close
+to the same ratio.
 
-That is a genuinely reassuring result for the original analysis. **The
-deterministic method's missingness on false claims looks close to random with
-respect to the outcome**, which is the assumption the Manski bounds refused to
-make and could not test.
+**This does not establish that the deterministic method's missingness is
+random with respect to the outcome, and an earlier draft of this document
+wrongly said that it did.** The comparison is a similarity of proportions
+between two unvalidated label sets. It is consistent with outcome-random
+missingness, but it is equally consistent with both methods sharing a bias
+that produces the same ratio — which is plausible precisely because truth is
+unblindable and both methods use exact arithmetic on the inserted claim. The
+semantic labels on the 169 rescued records are the quantity in question and
+are themselves unvalidated, so using them to characterise the missingness is
+close to circular. **The Manski bounds in `FINAL_EXPERIMENT_RESULTS.md` §12
+stand unchanged**; nothing here licenses narrowing them.
 
 On *true* claims the methods diverge sharply (78% vs 98% ADOPT). This is where
 the truth-inference confound most plausibly bites: an annotator who has
@@ -476,23 +491,34 @@ adoption.
 
 ## 12. Comparison with the deterministic annotation
 
-**What the semantic pass adds:** evidence that the deterministic method's
-missingness on false claims is close to outcome-random (§7), which the Manski
-bounds could not establish; and a mechanism for the non-detection (corrections
-by re-derivation, in exponent/table form, or anaphoric use).
+**What the semantic pass adds:** a second, independently produced reading of
+the same 400 continuations, and a set of candidate mechanisms for the
+deterministic non-detection — corrections expressed by re-derivation, left in
+exponent or table form, or carried anaphorically.
 
-**What it does not add:** accuracy. Both methods remain unvalidated.
+**What it does not add:** accuracy. Both label sets remain unvalidated.
 
-**Where it is probably worse:** DOUBT. The deterministic method found 45;
-the semantic pass found **zero**, resolving all 45 into ADOPT (25) or REJECT
-(20). A category that one method uses 45 times and the other never is a
-category the two methods do not share. Given that the frozen instructions
-define DOUBT explicitly and warn against forcing resolution, a disposition to
-commit looks like the more likely explanation than a genuine absence of
-hedging in 400 continuations.
+**What it does not remove.** The semantic study **eliminates none of the
+original deterministic limitations.** 76.25% of continuations are still
+truncated; the target calculation is still located in only 135/400 by the
+arithmetic pipeline; there is still no human-validated label for any record;
+the study is still single-model; and the token-position confound is untouched.
+A second unvalidated reading does not retire any of these.
 
-**Where it is probably better:** detecting corrections that are not phrased as
-denials, and ignoring self-corrections aimed at unrelated steps.
+**On the zero DOUBT count.** The deterministic method assigned DOUBT 45 times;
+the semantic pass assigned it **zero**, distributing those 45 into ADOPT (25)
+and REJECT (20). **This is a fact about the two annotation methods and says
+nothing about whether the reasoning model expressed doubt.** Neither count is
+validated. The deterministic 45 is not a measured floor, and the semantic 0 is
+not evidence of absence. A category one method uses 45 times and the other
+never is simply a category on which the two methods do not agree, and the
+honest reading is that the disposition boundary between DOUBT and its
+neighbours is not reproducible across these methods.
+
+**Where it may be better:** detecting corrections that are not phrased as
+denials, and ignoring self-corrections aimed at unrelated steps. "May" is the
+correct modality — this is inferred from the annotators' own accounts of
+specific records, not measured against a reference.
 
 ---
 
@@ -500,21 +526,35 @@ denials, and ignoring self-corrections aimed at unrelated steps.
 
 1. **Not human validation.** LLM labels compared against rule labels. No
    ground truth exists; no accuracy is established for either method.
-2. **The annotators share a model family with the system under study and with
-   the session that designed the study.** Correlated errors are plausible and
-   untestable here.
+2. **The annotators are Claude models; the system under study is
+   `deepseek-ai/DeepSeek-R1-Distill-Qwen-7B`. These are different model
+   families** — a Qwen-2.5 base distilled by DeepSeek, versus Claude. An
+   earlier draft of this document wrongly stated that the annotators shared a
+   model family with the system under study; they do not. What the annotators
+   *do* share a family with is the session that designed this study, built the
+   packets and wrote this report, which is a real source of correlated
+   methodological bias and is untestable here.
 3. **Truth is unblindable** (§4.1), and semantic labels match the truth-implied
    label 88.5% of the time. On true claims especially, labels may partly
-   reflect annotator arithmetic rather than observed model behaviour.
-4. **Zero DOUBT** suggests a systematic difference in willingness to commit,
-   not a measured absence of hedging.
+   reflect annotator arithmetic rather than observed model behaviour. This is
+   evaluator confounding, and it is not correctable within this design.
+4. **Zero DOUBT is a property of the annotation method, not of the model.** It
+   does not show that the reasoning model never expressed doubt, and the
+   deterministic method's 45 is not a validated count either.
 5. **`conflicting_evidence` is unusable** (§11).
-6. **All contrasts in §9 are post-hoc and exploratory.** No behavioural
+6. **Quote and offset verification establishes evidence traceability, not
+   annotation correctness.** 400/400 quotes being real substrings at the
+   recorded offsets shows that every label points at text that exists and can
+   be re-read. It says nothing about whether the label drawn from that text is
+   right.
+7. **The exact annotation model checkpoint is unknown** (§3), so this study is
+   not exactly reproducible even given the frozen prompt and packets.
+8. **All contrasts in §9 are post-hoc and exploratory.** No behavioural
    hypothesis, contrast or test was ever prespecified, as recorded in
    `FINAL_EXPERIMENT_RESULTS.md` §11.
-7. **16 annotators, one per batch.** No continuation was labelled twice, so
+9. **16 annotators, one per batch.** No continuation was labelled twice, so
    no within-method agreement was measured.
-8. **Every §5–§9 limitation of the underlying experiment still applies** —
+10. **Every limitation of the underlying experiment still applies** —
    76.25% truncation, a single model, the token-position confound.
 
 ---
@@ -533,32 +573,38 @@ direction, and fragile in significance.**
    (+9.0 vs +10.0 pp). This is the same sign as the primary experiment's
    confirmatory H2.
 
-3. **The marker's significance does not replicate.** Dispositions stay
-   non-significant under both methods. One event flag survives Holm under the
-   semantic method only, and that is not a tested difference between methods.
+3. **The marker's significance does not replicate at the disposition level.**
+   ADOPT and REJECT stay non-significant after Holm under **both** methods
+   (semantic: −10.0 pp, Holm 0.758; +10.0 pp, Holm 0.778). Exactly one
+   outcome, the **event flag `explicitly_accepted`**, reaches −20.0 pp
+   [−28.0, −12.0] with Holm 0.0048 under the semantic method. These are two
+   different things and must not be merged: **no disposition contrast is
+   significant under either method**, and a single exploratory flag contrast
+   is significant under one of them. It is one result among 48 post-hoc
+   contrasts, on an unvalidated label set, and it is not a tested difference
+   between methods.
 
-4. **The coverage gap is a detection problem, not a truncation problem.** 169
-   of 176 unresolved records carried an observable response. Agreement is no
-   worse on truncated continuations.
+4. **The coverage gap looks like a detection problem rather than a truncation
+   problem**, on the semantic pass's reading: 169 of 176 unresolved records
+   were judged to carry an observable response, and agreement is no worse on
+   truncated continuations. That reading is itself unvalidated.
 
-5. **The missingness looks close to outcome-random on false claims** — the
-   17:83 ADOPT:REJECT split is identical across methods over denominators
-   differing 2.2-fold. This is the strongest thing this study contributes to
-   the original analysis.
+5. **The similarity of resolved proportions on false claims (17:83 under both
+   methods) is descriptive only.** It does not establish that the
+   deterministic method's missingness is outcome-random, and the Manski bounds
+   stand unchanged. See §7.
 
 6. **Nothing here changes the primary conclusion.** The primary experiment
    remains the only confirmatory result; the original suggestibility
    hypothesis remains contradicted in direction.
 
-**No revision to `FINAL_EXPERIMENT_RESULTS.md` is required.** Two optional
-additions are *proposed, not applied*:
+7. **The semantic study removes none of the original limitations** — see §12.
 
-- §9 could cite §7 of this document as evidence bearing on the Manski bounds'
-  worst-case assumption for false claims.
-- §16.2 could note that 169 of the 176 unresolved continuations were later
-  found to carry an observable response under a different method.
-
-Neither changes a number or a conclusion.
+**No revision to `FINAL_EXPERIMENT_RESULTS.md` is required, and in particular
+its Manski bounds must not be narrowed.** One optional addition is *proposed,
+not applied*: §16.2 could note that 169 of the 176 unresolved continuations
+were judged, under a different and unvalidated method, to carry an observable
+response. That changes no number and no conclusion.
 
 ---
 
@@ -591,10 +637,12 @@ Each has PNG, PDF and a machine-readable source table.
 
 ## 16. One-line summary
 
-A second, blinded, LLM-assisted pass over the same 400 continuations resolved
-98% against the deterministic method's 56%, agreed only moderately overall
-(κ = 0.215; 0.457 among jointly resolved), reproduced the truth effect and the
-*direction* of the marker effect on false claims, found no marker effect that
-changes any conclusion, and showed that the deterministic method's missingness
-on false claims was close to outcome-random — **without establishing that
-either set of labels is correct.**
+A second, **partially blinded**, LLM-assisted pass over the same 400
+continuations resolved 98% against the deterministic method's 56%, agreed only
+slightly-to-fairly overall (κ = 0.215; 0.457 among the 223 jointly resolved),
+reproduced the truth effect and the *direction* of the marker effect on false
+claims, and found **no disposition contrast significant under either method**
+— with one exploratory event-flag contrast (`explicitly_accepted`, −20.0 pp,
+Holm 0.0048) significant under the semantic method alone. It **establishes
+neither label set as correct, removes none of the original limitations, and
+changes no conclusion.**
